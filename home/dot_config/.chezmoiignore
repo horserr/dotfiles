@@ -24,4 +24,5 @@ wsl/
 
 {{ if not .needProxy }}
 mihomo/
+systemd/user/mihomo.service
 {{ end }}

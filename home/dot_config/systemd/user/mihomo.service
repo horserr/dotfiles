@@ -1,0 +1,14 @@
+[Unit]
+Description=Mihomo proxy client
+Documentation=https://wiki.metacubex.one/
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/mihomo -d %h/.config/mihomo
+WorkingDirectory=%h/.config/mihomo
+Restart=on-failure
+RestartSec=5
+LimitNOFILE=1048576
+
+[Install]
+WantedBy=default.target

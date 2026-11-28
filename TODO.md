@@ -1,15 +1,15 @@
 # TODO
 
-systemd mihomo
+learn cron
+systemd --user + lingering + timers + socket activation
 
+refactor:
 vscode refactor with pyrefly https://pyrefly.org/en/docs/IDE-features/
 pyrefly call showCallHierarchy typehierarchy
 
-vscode terminal command separate from terminal
-
-codex remote and mihomo server
-
 learn tmux: <https://www.trmn.sh/guides/tmux-persistent-sessions>
+
+vscode terminal command separate from terminal
 
 use spare time to dive deep into cuda and system
 
