@@ -1,6 +1,8 @@
-[configuration official wiki](https://wiki.metacubex.one/config/)
+[dialer proxy](https://wiki.metacubex.one/en/config/proxies/dialer-proxy/)
 
 [configuration tutorial](https://github.com/HenryChiao/MIHOMO_YAMLS/wiki)
+
+[configuration official wiki](https://wiki.metacubex.one/config/)
 
 [mihomo alpha](https://github.com/MetaCubeX/mihomo/tree/Alpha)
 

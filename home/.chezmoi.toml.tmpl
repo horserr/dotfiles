@@ -63,12 +63,50 @@
 
 {{- $mihomoUrl := "" -}}
 {{- $mihomoSecret := "" -}}
+{{- $mihomoISPRaw := "" -}}
+{{- $mihomoISPIP := "" -}}
+{{- $mihomoISPPassword := "" -}}
+{{- $mihomoISPPort := 0 -}}
+{{- $mihomoISPUsername := "" -}}
 {{- if $needProxy -}}
     {{- $mihomoUrl = promptStringOnce . "mihomo.url" "Please paste your proxy provider url here(without quotes)" | quote -}}
     {{- if $isRemote -}}
         {{- $mihomoSecret = promptStringOnce . "mihomo.secret" "Please set your external web control secret, empty for default password" | trim | default "mihomo" | quote -}}
         {{- writeToStdout "🎯 Note: you may need to allow tcp 9090 pass firewall using ufw. e.g. `sudo ufw allow from 100.123.126.33 port 9090 proto tcp` or `sudo ufw allow 9090/tcp`.\n" -}}
     {{- end -}}
+    {{- /* ISP: type the four values once as <ip>:<port>:<username>:<password>. */ -}}
+    {{- /* Reuse a previously stored paste, else rebuild one from the old split keys. */ -}}
+    {{- with index . "mihomo" -}}
+        {{- with index . "isp" -}}
+            {{- $mihomoISPRaw = index . "raw" | default "" -}}
+            {{- if eq $mihomoISPRaw "" -}}
+                {{- $oldIP := index . "ip" | default "" -}}
+                {{- $oldPort := index . "port" | default 0 -}}
+                {{- $oldUser := index . "username" | default "" -}}
+                {{- $oldPass := index . "password" | default "" -}}
+                {{- if and (ne $oldIP "") (ne $oldPort 0) (ne $oldUser "") -}}
+                    {{- $mihomoISPRaw = printf "%s:%v:%s:%s" $oldIP $oldPort $oldUser $oldPass -}}
+                {{- end -}}
+            {{- end -}}
+        {{- end -}}
+    {{- end -}}
+    {{- if eq $mihomoISPRaw "" -}}
+        {{- $mihomoISPRaw = promptStringOnce . "mihomo.isp.raw" "Paste ISP credentials as <ip>:<port>:<username>:<password> (e.g. 1.2.3.4:1234:user:pass)" | trim -}}
+    {{- end -}}
+    {{- $ispParts := splitList ":" $mihomoISPRaw -}}
+    {{- if not (and
+        (ge (len $ispParts) 4)
+        (regexMatch `^(\d{1,3}\.){3}\d{1,3}$` (index $ispParts 0))
+        (regexMatch `^\d{1,5}$` (index $ispParts 1))
+        (and (gt (atoi (index $ispParts 1)) 0) (le (atoi (index $ispParts 1)) 65535))
+        (ne (index $ispParts 2) "")
+    ) -}}
+        {{- fail (printf "invalid ISP credentials %q: expected <ip>:<port>:<username>:<password>" $mihomoISPRaw) -}}
+    {{- end -}}
+    {{- $mihomoISPIP = index $ispParts 0 | quote -}}
+    {{- $mihomoISPPort = atoi (index $ispParts 1) -}}
+    {{- $mihomoISPUsername = index $ispParts 2 | quote -}}
+    {{- $mihomoISPPassword = join ":" (slice $ispParts 3) | quote -}}
 {{- end -}}
 
 {{- $init := dict "install" true "extras" (list) -}}
@@ -176,6 +214,11 @@ useBuiltinGit = "auto"
         {{ if $isRemote }}
             mihomo.secret = {{ $mihomoSecret }}
         {{ end }}
+        mihomo.isp.raw = {{ $mihomoISPRaw | quote }}
+        mihomo.isp.username = {{ $mihomoISPUsername }}
+        mihomo.isp.ip = {{ $mihomoISPIP }}
+        mihomo.isp.port = {{ $mihomoISPPort }}
+        mihomo.isp.password = {{ $mihomoISPPassword }}
     {{ end }}
 
 init.install = {{ $init.install }}

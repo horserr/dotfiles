@@ -1,13 +1,36 @@
-# 手动选择
-type-select: &type-select
-  type: select
+url-gstatic: &url-gstatic
   url: "https://www.gstatic.com/generate_204"
+  expected-status: "204"
+
+url-cloud-flare: &url-cloud-flare
+  url: "https://cp.cloudflare.com/generate_204"
+  expected-status: "204"
+
+url-netflix: &url-netflix
+  url: "https://www.netflix.com"
+  expected-status: "200-299"
+
+url-youtube: &url-youtube
+  url: "https://www.youtube.com"
+  expected-status: "200-299"
+
+url-chatgpt: &url-chatgpt
+  url: "https://chatgpt.com"
+  expected-status: "200-299"
+url-claude: &url-claude
+  url: "https://claude.ai"
+  expected-status: "200-299"
+
+type-select: &type-select
+  <<: *url-gstatic
+  type: select
 
 # 自动测速（延迟最低）
 type-urltest: &type-urltest
+  <<: *url-gstatic
   type: url-test
-  url: "https://www.gstatic.com/generate_204"
   interval: 300
+  # default is lazy true: check only when proxy group is selected
   lazy: true
   tolerance: 50
   timeout: 2000
@@ -16,8 +39,8 @@ type-urltest: &type-urltest
 
 # 自动回退（当前节点失败就切下一个）
 type-fallback: &type-fallback
+  <<: *url-gstatic
   type: fallback
-  url: "https://www.gstatic.com/generate_204"
   interval: 300
   lazy: true
   timeout: 2000
@@ -26,21 +49,21 @@ type-fallback: &type-fallback
 
 # 负载均衡（一致性散列）
 type-balance: &type-balance
+  <<: *url-gstatic
   type: load-balance
   strategy: consistent-hashing # round-robin / consistent-hashing / sticky-sessions
-  url: "https://www.gstatic.com/generate_204"
   interval: 300
   lazy: true
   timeout: 2000
   hidden: true
 
 type-smart: &type-smart
+  <<: *url-gstatic
   type: smart
   interval: 200
   lazy: true
-  url: "https://www.google.com/generate_204"
   hidden: true
-  uselightgbm: true # 启用 LightGBM 模型（需要 mihomo 支持该特性）
+  uselightgbm: [true] # 启用 LightGBM 模型（需要 mihomo 支持该特性）
 
 FilterINFO: &FilterINFO
   filter: "^.*(回国|校园|剩余|到期|官网|客服|订阅|节点|过期).*$"
@@ -94,11 +117,34 @@ proxy-groups:
       - "🤪 HYSTERIA"
       - "⬇️ DOWNLOAD"
       - DIRECT
+    # prettier-ignore
     default-selected: {{ ternary "🤪 HYSTERIA" "DIRECT" .needMirror }}
 
-  - name: "🤖 AI"
-    <<: [*type-select, *XFilterHK]
-    include-all: true
+  - name: "🚀 FAST"
+    <<: *type-urltest
+    hidden: true
+    use: [A]
+
+  - name: "⚡ FAST-chatgpt"
+    <<: [*url-chatgpt, *type-urltest, *FilterUS]
+    tolerance: 1000
+    hidden: false
+    use: [A]
+
+  - name: "⚡ FAST-claude"
+    <<: [*url-claude, *type-urltest, *FilterUS]
+    tolerance: 1000
+    hidden: false
+    use: [A]
+
+  - name: "🤪 HYSTERIA"
+    <<: [*type-select, *FilterHysteria]
+    use: [A]
+
+  - name: "⬇️ DOWNLOAD"
+    <<: *type-select
+    proxies: ["0.01", "🤪 HYSTERIA", DIRECT, "0.1", "0.5", "1"]
+    default-selected: "0.01"
 
   - name: "🛡️ AD"
     type: select
@@ -108,7 +154,7 @@ proxy-groups:
   - name: "📹 STREAM"
     <<: [*type-select, *FilterStream]
     proxies: ["DIRECT"]
-    include-all: true
+    use: [A]
     default-selected: DIRECT
 
   - name: "✈️ TELEGRAM"
@@ -122,32 +168,24 @@ proxy-groups:
   - name: "🕸️ GOOGLE"
     type: select
     proxies: [DIRECT, "🎯 PROXY"]
+    # prettier-ignore
     default-selected: {{ ternary "🎯 PROXY" "DIRECT" .needMirror }}
-
-  - name: "🤪 HYSTERIA"
-    <<: [*type-select, *FilterHysteria]
-    include-all: true
-
-  - name: "⬇️ DOWNLOAD"
-    <<: *type-select
-    proxies: ["0.01", "🤪 HYSTERIA", DIRECT, "0.1", "0.5", "1"]
-    default-selected: "0.01"
 
   - name: "1"
     <<: [*type-select, *Filter1]
-    include-all: true
+    use: [A]
     hidden: false
   - name: "0.5"
     <<: [*type-select, *Filter0-5]
-    include-all: true
+    use: [A]
     hidden: false
   - name: "0.1"
     <<: [*type-select, *Filter0-1]
-    include-all: true
+    use: [A]
     hidden: false
   - name: "0.01"
     <<: [*type-select, *Filter0-01]
-    include-all: true
+    use: [A]
     hidden: false
 
   # 地区三合一
@@ -173,44 +211,36 @@ proxy-groups:
     type: select
     proxies: ["🇬🇧 UK-自动", "🇬🇧 UK-回退", "🇬🇧 UK-均衡"]
 
-  - { name: "🇭🇰 HK-回退", <<: [*type-fallback, *FilterHK], include-all: true }
-  - { name: "🇭🇰 HK-均衡", <<: [*type-balance, *FilterHK], include-all: true }
-  - { name: "🇭🇰 HK-自动", <<: [*type-urltest, *FilterHK], include-all: true }
+  - { name: "🇭🇰 HK-回退", <<: [*type-fallback, *FilterHK], use: [A] }
+  - { name: "🇭🇰 HK-均衡", <<: [*type-balance, *FilterHK], use: [A] }
+  - { name: "🇭🇰 HK-自动", <<: [*type-urltest, *FilterHK], use: [A] }
 
-  - { name: "🇯🇵 JP-回退", <<: [*type-fallback, *FilterJP], include-all: true }
-  - { name: "🇯🇵 JP-均衡", <<: [*type-balance, *FilterJP], include-all: true }
-  - { name: "🇯🇵 JP-自动", <<: [*type-urltest, *FilterJP], include-all: true }
+  - { name: "🇯🇵 JP-回退", <<: [*type-fallback, *FilterJP], use: [A] }
+  - { name: "🇯🇵 JP-均衡", <<: [*type-balance, *FilterJP], use: [A] }
+  - { name: "🇯🇵 JP-自动", <<: [*type-urltest, *FilterJP], use: [A] }
 
-  - { name: "🇰🇷 KR-回退", <<: [*type-fallback, *FilterKR], include-all: true }
-  - { name: "🇰🇷 KR-均衡", <<: [*type-balance, *FilterKR], include-all: true }
-  - { name: "🇰🇷 KR-自动", <<: [*type-urltest, *FilterKR], include-all: true }
+  - { name: "🇰🇷 KR-回退", <<: [*type-fallback, *FilterKR], use: [A] }
+  - { name: "🇰🇷 KR-均衡", <<: [*type-balance, *FilterKR], use: [A] }
+  - { name: "🇰🇷 KR-自动", <<: [*type-urltest, *FilterKR], use: [A] }
 
-  - { name: "🇸🇬 SG-回退", <<: [*type-fallback, *FilterSG], include-all: true }
-  - { name: "🇸🇬 SG-均衡", <<: [*type-balance, *FilterSG], include-all: true }
-  - { name: "🇸🇬 SG-自动", <<: [*type-urltest, *FilterSG], include-all: true }
+  - { name: "🇸🇬 SG-回退", <<: [*type-fallback, *FilterSG], use: [A] }
+  - { name: "🇸🇬 SG-均衡", <<: [*type-balance, *FilterSG], use: [A] }
+  - { name: "🇸🇬 SG-自动", <<: [*type-urltest, *FilterSG], use: [A] }
 
-  - { name: "🇹🇼 TW-回退", <<: [*type-fallback, *FilterTW], include-all: true }
-  - { name: "🇹🇼 TW-均衡", <<: [*type-balance, *FilterTW], include-all: true }
-  - { name: "🇹🇼 TW-自动", <<: [*type-urltest, *FilterTW], include-all: true }
+  - { name: "🇹🇼 TW-回退", <<: [*type-fallback, *FilterTW], use: [A] }
+  - { name: "🇹🇼 TW-均衡", <<: [*type-balance, *FilterTW], use: [A] }
+  - { name: "🇹🇼 TW-自动", <<: [*type-urltest, *FilterTW], use: [A] }
 
-  - { name: "🇺🇸 US-回退", <<: [*type-fallback, *FilterUS], include-all: true }
-  - { name: "🇺🇸 US-均衡", <<: [*type-balance, *FilterUS], include-all: true }
-  - { name: "🇺🇸 US-自动", <<: [*type-urltest, *FilterUS], include-all: true }
+  - { name: "🇺🇸 US-回退", <<: [*type-fallback, *FilterUS], use: [A] }
+  - { name: "🇺🇸 US-均衡", <<: [*type-balance, *FilterUS], use: [A] }
+  - { name: "🇺🇸 US-自动", <<: [*type-urltest, *FilterUS], use: [A] }
 
-  - { name: "🇬🇧 UK-回退", <<: [*type-fallback, *FilterUK], include-all: true }
-  - { name: "🇬🇧 UK-均衡", <<: [*type-balance, *FilterUK], include-all: true }
-  - { name: "🇬🇧 UK-自动", <<: [*type-urltest, *FilterUK], include-all: true }
+  - { name: "🇬🇧 UK-回退", <<: [*type-fallback, *FilterUK], use: [A] }
+  - { name: "🇬🇧 UK-均衡", <<: [*type-balance, *FilterUK], use: [A] }
+  - { name: "🇬🇧 UK-自动", <<: [*type-urltest, *FilterUK], use: [A] }
 
   - name: "🐟 MATCH"
     type: select
     proxies: [DIRECT, "🎯 PROXY"]
+    # prettier-ignore
     default-selected: {{ ternary "🎯 PROXY" "DIRECT" .needMirror }}
-
-  # - name: "ℹ️ INFO"
-  #   # <<: [*type-fallback, *FilterINFO]
-  #   <<: [*type-select, *FilterINFO]
-  #   include-all: true
-
-  - name: "🃏 ALL"
-    <<: *type-select
-    include-all: true

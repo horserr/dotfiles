@@ -2,10 +2,7 @@
 
 claude code schema: <https://github.com/amitray007/claude-code-schema>
 
-claude code python dev setup: https://pydevtools.com/handbook/how-to/#editor-ai
-
-- [configure pyrefly](https://pyrefly.org/blog/pyrefly-agentic-loop/)
-- [configure ruff](https://pydevtools.com/handbook/how-to/how-to-configure-ruff-with-claude-code/)
+environment variable reference: https://code.claude.com/docs/en/env-vars
 
 [Maximizing the value of your Claude Code sessions](https://claude.com/resources/articles/maximizing-the-value-of-your-claude-code-sessions)
 
