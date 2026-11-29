@@ -10,17 +10,9 @@ esac
 
 BASHROOT=~/.config/bash
 
-# load order: behavior -> environment -> PATH -> completion -> prompt -> aliases/functions
-source "$BASHROOT/options.sh"
-source "$BASHROOT/env.sh"
-source "$BASHROOT/path.sh"
-source "$BASHROOT/completion.sh"
-source "$BASHROOT/prompt.sh"
-source "$BASHROOT/alias.sh"
-source "$BASHROOT/functions.sh"
-source "$BASHROOT/chezmoi.sh"
-
-# platform-specific snippets
-if [ "$OS" = "Windows_NT" ]; then
-	source "$BASHROOT/windows.sh"
-fi
+# Load fragments in numeric filename order.
+for _bash_file in "$BASHROOT"/*.sh; do
+	[ -f "$_bash_file" ] || continue
+	source "$_bash_file"
+done
+unset _bash_file

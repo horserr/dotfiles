@@ -1,3 +1,5 @@
+# tmux
+
 if command -v "tmux" &>/dev/null; then
 	alias t="tmux"
 	alias ta="tmux attach"
