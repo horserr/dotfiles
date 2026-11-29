@@ -626,6 +626,14 @@
                 // "command": "dakara-foldplus.parent"
                 "command": "editor.fold"
               },
+              // i fold all with current indentation
+              {
+                "key": "i",
+                "name": "fold current indentation",
+                "icon": "x",
+                "type": "command",
+                "command": "dakara-foldplus.levelAtCursor"
+              },
               // C manual folding with selection
               {
                 "key": "C",
@@ -712,13 +720,29 @@
                 "type": "command",
                 "command": "dakara-foldplus.levelOfParent"
               },
-              // i fold all with current indentation
+              // 1 fold level 1
               {
-                "key": "i",
-                "name": "fold current indentation",
-                "icon": "x",
+                "key": "1",
+                "name": "fold level 1",
+                "icon": "fish1-happy",
                 "type": "command",
-                "command": "dakara-foldplus.levelAtCursor"
+                "command": "editor.foldLevel1"
+              },
+              // 2 fold level 2
+              {
+                "key": "2",
+                "name": "fold level 2",
+                "icon": "fish1-neutral",
+                "type": "command",
+                "command": "editor.foldLevel2"
+              },
+              // 3 fold level 3
+              {
+                "key": "3",
+                "name": "fold level 3",
+                "icon": "fish1-sad",
+                "type": "command",
+                "command": "editor.foldLevel3"
               }
             ]
           },
@@ -1004,6 +1028,7 @@
               }
             ]
           },
+          // n next breakpoint
           {
             "key": "n",
             "name": "Next breakpoint",
@@ -1027,6 +1052,7 @@
               }
             ]
           },
+          // p previous breakpoint
           {
             "key": "p",
             "name": "Previous breakpoint",
