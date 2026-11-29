@@ -20,6 +20,7 @@ _path_append() {
 
 # scripts shipped with the dotfiles (install helpers take priority)
 _path_prepend "$DOTFILES/scripts"
+_path_prepend "$DOTFILES/scripts/claude"
 _path_prepend "$DOTFILES/scripts/install"
 
 _path_append "$HOME/.local/bin"

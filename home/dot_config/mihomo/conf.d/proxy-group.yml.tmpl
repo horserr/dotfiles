@@ -69,19 +69,19 @@ FilterINFO: &FilterINFO
   filter: "^.*(回国|校园|剩余|到期|官网|客服|订阅|节点|过期).*$"
 
 FilterHK: &FilterHK
-  filter: "^(?=.*(🇭🇰|港|HK|Hong Kong|香港))(?!.*(回国|校园|剩余|到期|官网|客服|订阅|节点|过期)).*$"
+  filter: "^(?=.*(🇭🇰|港|HK|Hong Kong|香港)).*$"
 FilterTW: &FilterTW
-  filter: "^(?=.*(🇹🇼|台|TW|Taiwan|台湾))(?!.*(回国|校园|剩余|到期|官网|客服|订阅|节点|过期)).*$"
+  filter: "^(?=.*(🇹🇼|台|TW|Taiwan|台湾)).*$"
 FilterJP: &FilterJP
-  filter: "^(?=.*(🇯🇵|日|JP|Japan|Tokyo|Osaka|日本))(?!.*(回国|校园|剩余|到期|官网|客服|订阅|节点|过期)).*$"
+  filter: "^(?=.*(🇯🇵|日|JP|Japan|Tokyo|Osaka|日本)).*$"
 FilterSG: &FilterSG
-  filter: "^(?=.*(🇸🇬|新|SG|Singapore|新加坡))(?!.*(回国|校园|剩余|到期|官网|客服|订阅|节点|过期)).*$"
+  filter: "^(?=.*(🇸🇬|新|SG|Singapore|新加坡)).*$"
 FilterUS: &FilterUS
-  filter: "^(?=.*(🇺🇸|美|US|United States|美国))(?!.*(回国|校园|剩余|到期|官网|客服|订阅|节点|过期)).*$"
+  filter: "^(?=.*(🇺🇸|美|US|United States|美国)).*$"
 FilterKR: &FilterKR
-  filter: "^(?=.*(🇰🇷|韩|KR|Korea|韩国))(?!.*(回国|校园|剩余|到期|官网|客服|订阅|节点|过期)).*$"
+  filter: "^(?=.*(🇰🇷|韩|KR|Korea|韩国)).*$"
 FilterUK: &FilterUK
-  filter: "^(?=.*(🇬🇧|英|GB|UK|United Kindom|London|英国|伦敦))(?!.*(回国|校园|剩余|到期|官网|客服|订阅|节点|过期)).*$"
+  filter: "^(?=.*(🇬🇧|英|GB|UK|United Kindom|London|英国|伦敦)).*$"
 
 Filter1: &Filter1
   filter: "^.*1x.*$"
@@ -101,7 +101,9 @@ FilterVless: &FilterVless
   filter: "vless"
 
 XFilterHK: &XFilterHK
-  filter: "^(?!.*(🇭🇰|港|HK|Hong Kong|香港))(?!.*(回国|校园|剩余|到期|官网|客服|订阅|节点|过期)).*$"
+  filter: "^(?!.*(🇭🇰|港|HK|Hong Kong|香港)).*$"
+XFilterHK-Hysteria: &XFilterHK-Hysteria
+  filter: "(?i)^(?!.*(🇭🇰|港|HK|Hong Kong|香港))(?!.*(hysteria)).*$"
 
 proxy-groups:
   - name: "🎯 PROXY"
@@ -126,13 +128,13 @@ proxy-groups:
     use: [A]
 
   - name: "⚡ FAST-chatgpt"
-    <<: [*url-chatgpt, *type-urltest, *FilterUS]
+    <<: [*url-chatgpt, *type-urltest, *XFilterHK-Hysteria]
     tolerance: 1000
     hidden: false
     use: [A]
 
   - name: "⚡ FAST-claude"
-    <<: [*url-claude, *type-urltest, *FilterUS]
+    <<: [*url-claude, *type-urltest, *XFilterHK-Hysteria]
     tolerance: 1000
     hidden: false
     use: [A]

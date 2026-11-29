@@ -1,6 +1,6 @@
 {
   "env":{
-    "ANTHROPIC_MODEL": "sonnet",
+    // "ANTHROPIC_MODEL": "sonnet",
 
     // deepseek token
     "ANTHROPIC_AUTH_TOKEN": {{ .token.deepseek | quote }},

@@ -93,9 +93,9 @@ if [[ "$TERM_PROGRAM" == "vscode" ]]; then
 fi
 
 if command -v "tmux" &>/dev/null; then
-	alias t="tmux new-session"
-	alias tt="tmux new-session -s"
+	alias t="tmux"
 	alias ta="tmux attach"
+	alias tt="tmux attach -t"
 	alias tls="tmux list-sessions"
 	alias tk="tmux kill-session -t"
 	alias tkill="tmux kill-server"
