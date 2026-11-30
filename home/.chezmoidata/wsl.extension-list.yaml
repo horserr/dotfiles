@@ -4,7 +4,6 @@ vscode-wsl:
   - bierner.markdown-footnotes
   - bierner.markdown-mermaid
   - bierner.markdown-preview-github-styles
-  - bmalehorn.vscode-fish
   - charliermarsh.ruff
   - chrislajoie.vscode-modelines
   - codezombiech.gitignore

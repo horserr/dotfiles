@@ -1,5 +1,3 @@
-fish/
-
 {{ if not .isLinux }}
 {{ if .isPersonal }}
 homebrew/
