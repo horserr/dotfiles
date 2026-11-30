@@ -149,7 +149,7 @@
     {
       "label": "git: Force Push",
       "type": "shell",
-      "command": "git push -f",
+      "command": "git push --force-with-lease --force-if-includes",
       "detail": "force push the current branch"
     },
     {

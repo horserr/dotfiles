@@ -45,16 +45,16 @@
       "before": ["M"],
       "commands": ["editor.action.moveSelectionToPreviousFindMatch"]
     },
-    // {
-    //   // multi-cursor move focus
-    //   "before": [","],
-    //   "commands": ["editor.action.focusNextCursor"]
-    // },
-    // {
-    //   // multi-cursor move focus
-    //   "before": ["."],
-    //   "commands": ["editor.action.focusPreviousCursor"]
-    // },
+    {
+      // multi-cursor move focus
+      "before": [","],
+      "commands": ["editor.action.focusNextCursor"]
+    },
+    {
+      // multi-cursor move focus
+      "before": ["."],
+      "commands": ["editor.action.focusPreviousCursor"]
+    },
     {
       // whichkey -> line/selection
       "before": ["u"],

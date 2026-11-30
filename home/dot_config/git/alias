@@ -257,6 +257,13 @@
 	# deleting remote branch
 	rm-remote = "!f() { echo \"deleting origin: $*\"; read -p \"proceeding?(y/N) \" ans; [ \"$ans\" = \"y\" ] && git push origin --delete \"$@\"; }; f"
 
+  # is a safer version of git push --force that overwrites a remote branch only if no one else has pushed new commits to it since your last fetch
+	# note: Avoid running git fetch right before git push --force-with-lease unless you actually inspect or integrate the incoming changes.
+	# note: When you combine both flags—git push --force-with-lease --force-if-includes—Git adds a second check using your local reflog:
+	# • It verifies that the remote branch's tip commit (Commit B) actually existed in your local branch's history at some point (meaning you genuinely pulled, merged, or rebased their changes before rewriting history).
+	# • If the commit was only fetched in the background and never integrated, the push is rejected, saving your teammate's work.
+	pf = push --force-with-lease --force-if-includes
+
 	# remote
 	r = remote
 	# add

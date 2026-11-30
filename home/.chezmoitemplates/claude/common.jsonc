@@ -29,15 +29,6 @@
   "skipWebFetchPreflight": true,
   "permissions": {
     "defaultMode": {{ ternary "bypassPermissions" "auto" .isEphemeral | quote }},
-    "allow": [
-      "Bash",
-      "WebFetch"
-    ],
-    "deny": [
-      "Bash(rm -rf:*)",
-      "Read(./.env)",
-      "Bash(sudo:*)"
-    ]
   },
   "skipDangerousModePermissionPrompt": {{ .isEphemeral }},
   // 准确变量名为 CLAUDE_CODE_EVEN_MORE_DANGEROUSLY_SKIP_PERMISSIONS=1）可连带解除对根目录或主目录 rm 命令的二次拦截
@@ -130,7 +121,6 @@
     "python-toolchain@dotfiles": true,
     "research@dotfiles": true,
     "skill-creator@claude-plugins-official": true,
-    "superpowers@claude-plugins-official": true,
     // "github@claude-plugins-official": true,
   },
   "skillOverrides": {
