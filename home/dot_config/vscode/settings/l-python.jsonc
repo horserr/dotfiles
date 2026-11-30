@@ -1,5 +1,5 @@
 {
-  "$help": "https://code.visualstudio.com/docs/python/settings-reference",
+  "$docs": "https://code.visualstudio.com/docs/python/settings-reference",
   "[python]": {
     "editor.codeActionsOnSave": {
       "source.fixAll.ruff": "explicit",

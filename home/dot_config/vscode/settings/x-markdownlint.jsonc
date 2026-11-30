@@ -1,5 +1,5 @@
 {
-  "$help": "https://github.com/davidanson/markdownlint",
+  "$docs": "https://github.com/davidanson/markdownlint",
 
   // Path to a configuration file that defines the base configuration.
   "markdownlint.configFile": null,
@@ -17,17 +17,17 @@
     "!**/vendor"
   ],
 
-	// Specifies whether to lint all files, workspace files, "project" files, or no files.
-	"markdownlint.appliesTo": "allFiles",
+  // Specifies whether to lint all files, workspace files, "project" files, or no files.
+  "markdownlint.appliesTo": "allFiles",
 
-	// JSON Pointer to a configuration object within the "configFile" file.
-	"markdownlint.configPointer": null,
+  // JSON Pointer to a configuration object within the "configFile" file.
+  "markdownlint.configPointer": null,
 
-	// VS Code diagnostic level to use for issues with severity "error".
-	"markdownlint.severityForError": "Warning",
+  // VS Code diagnostic level to use for issues with severity "error".
+  "markdownlint.severityForError": "Warning",
 
-	// VS Code diagnostic level to use for issues with severity "warning".
-	"markdownlint.severityForWarning": "Information",
+  // VS Code diagnostic level to use for issues with severity "warning".
+  "markdownlint.severityForWarning": "Information",
 
   // Run the linter on save ("onSave") or on type ("onType").
   "markdownlint.run": "onType"

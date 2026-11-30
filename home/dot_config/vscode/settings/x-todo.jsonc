@@ -1,7 +1,7 @@
 {
   // FanaticPythoner.better-todo-tree
   // examples: https://github.com/FanaticPythoner/better-todo-tree/wiki/Configuration-Examples#multiline-regexs
-  "$help": "https://github.com/FanaticPythoner/better-todo-tree",
+  "$docs": "https://github.com/FanaticPythoner/better-todo-tree",
   "better-todo-tree.filtering.ignoreGitSubmodules": true,
   // Polling interval in seconds for automatic tree refresh after repository changes. Set to `0` to disable.
   "better-todo-tree.general.automaticGitRefreshInterval": 0,

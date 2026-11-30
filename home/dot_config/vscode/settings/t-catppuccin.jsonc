@@ -1,5 +1,5 @@
 {
-  "$help": "https://catppuccin.com/palette/",
+  "$docs": "https://catppuccin.com/palette/",
   "catppuccin.accentColor": "maroon",
   "catppuccin.boldKeywords": true,
   "catppuccin.bracketMode": "dimmed",

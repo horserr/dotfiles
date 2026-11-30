@@ -28,8 +28,8 @@
     {{- fail (printf "Unknown file type: %s" $fileName) -}}
   {{- end -}}
 
-  {{- $cleanedContent = omit $fileContent "$schema" "$help" -}}
-  {{- $mergedDict = merge $mergedDict $cleanedContent -}}
+  {{- $cleanedContent = omit $fileContent "$schema" "$docs" -}}
+  {{- $mergedDict = mustMerge $mergedDict $cleanedContent -}}
 {{- end -}}
 
 {{- if eq (len $mergedDict) 0 -}}

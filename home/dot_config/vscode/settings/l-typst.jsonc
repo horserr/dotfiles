@@ -1,5 +1,5 @@
 {
-  "$help": "https://myriad-dreamin.github.io/tinymist/config/vscode.html",
+  "$docs": "https://myriad-dreamin.github.io/tinymist/config/vscode.html",
   "[typst]": {
     "editor.defaultFormatter": "myriad-dreamin.tinymist",
     "editor.padding.bottom": 0,

@@ -1,5 +1,5 @@
 {
-  "$help": "https://github.com/SlySherZ/vscode-comment-box",
+  "$docs": "https://github.com/SlySherZ/vscode-comment-box",
 
   "[python]": {
     "commentBox.styles": {

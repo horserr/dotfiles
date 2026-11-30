@@ -1,5 +1,5 @@
 {
-  "$help": "https://shd101wyy.github.io/markdown-preview-enhanced",
+  "$docs": "https://shd101wyy.github.io/markdown-preview-enhanced",
   "markdown-preview-enhanced.alwaysShowBacklinksInPreview": true,
   "markdown-preview-enhanced.automaticallyShowPreviewOfMarkdownBeingEdited": false,
   "markdown-preview-enhanced.breakOnSingleNewLine": true,
