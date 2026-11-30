@@ -17,11 +17,6 @@ linuxapps:
         - node
         - npm
         - npx
-    - canonical: codex
-      name:
-        - codex
-        - codex-code-mode-host
-        - codex-exec-server
     - less
     - canonical: age
       name:
