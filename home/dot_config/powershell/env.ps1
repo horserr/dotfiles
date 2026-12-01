@@ -23,7 +23,12 @@ $env:_ZO_FZF_OPTS = "--height 50% --border=rounded --layout=reverse --info=inlin
 
 
 # Starship 初始化
+function Invoke-Starship-TransientFunction {
+  &starship module character
+}
+
 Invoke-Expression (&starship init powershell)
+Enable-TransientPrompt
 # link: https://learn.microsoft.com/en-us/windows/terminal/tutorials/new-tab-same-directory#powershell-with-starship
 
 ##########################

@@ -17,6 +17,10 @@ builtin bind 'set keyseq-timeout 50'
 # Equivalent ble.sh completion and editing options.
 bleopt complete_menu_color=on
 bleopt complete_menu_color_match=on
+# Keep completed commands compact while preserving the final input line.
+bleopt prompt_ps1_transient=same-dir:trim
+bleopt prompt_ps1_final='$(starship module character)'
+bleopt prompt_rps1_final='$(starship module time)'
 # Former `set bell-style none' from the old inputrc.
 bleopt edit_vbell= edit_abell=0
 

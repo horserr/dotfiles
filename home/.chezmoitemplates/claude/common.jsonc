@@ -1,7 +1,12 @@
 {
   // comprehensive settings: https://www.dsebastien.net/claude-code-configuration/
   "theme": "auto",
+
   "editorMode": "vim",
+  "statusLine": {
+    "type": "command",
+    "command": "starship statusline claude-code"
+  },
 
   "max_context_tokens": 1048576,
 

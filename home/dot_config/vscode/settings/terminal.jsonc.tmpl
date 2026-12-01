@@ -2,27 +2,6 @@
   // don't display wsl profile
   "terminal.integrated.useWslProfiles": false,
 
-  {{ if .isWindows }}
-  "terminal.integrated.automationProfile.windows": {
-    "path": {{ lookPath "pwsh" | quote }},
-    "icon": "terminal-powershell",
-    // vscode will auto append `-c` option
-    "args": ["-NoProfile"]
-  },
-  {{ end }}
-
-  {{ if .isLinux }}
-  "terminal.integrated.automationProfile.linux": {
-    "path": {{ lookPath "bash" | quote }},
-    "icon": "terminal-bash",
-    // vscode will auto append `-c` option
-    "args": ["-i"]
-  },
-  {{ end }}
-
-  // "terminal.integrated.env.linux": {
-  //   "VISUAL": "code --wait",
-  // },
   // "terminal.integrated.env.windows": {
   //   "VISUAL": "code --wait",
   // },
@@ -135,8 +114,8 @@
     "oh-my-posh",
     "oh-my-fish"
   ],
-  // ?
-  "terminal.integrated.initialHint": true,
+  // avoid initial hint text: "type copilot to use copilot cli"
+  "terminal.integrated.initialHint": false,
   "terminal.integrated.lineHeight": 1.2,
   "terminal.integrated.localEchoEnabled": "auto",
   "terminal.integrated.localEchoLatencyThreshold": 30,
@@ -211,5 +190,29 @@
   "terminal.integrated.tabStopWidth": 2,
   "terminal.integrated.textBlinking": true,
   "terminal.sourceControlRepositoriesKind": "integrated",
-  "terminal.integrated.fontSize": {{ .vscode.fontSize.major }}
+  "terminal.integrated.fontSize": {{ .vscode.fontSize.major }},
+  {{ if .isWindows }}
+  "terminal.integrated.automationProfile.windows": {
+    "path": {{ lookPath "pwsh" | quote }},
+    "icon": "terminal-powershell",
+    // vscode will auto append `-c` option
+    "args": ["-NoProfile"]
+  },
+  {{ end }}
+
+  {{ if .isLinux }}
+  "terminal.integrated.automationProfile.linux": {
+    "path": {{ lookPath "bash" | quote }},
+    "icon": "terminal-bash",
+    // vscode will auto append `-c` option
+    "args": ["-i"]
+  },
+  {{ end }}
+
+  {{ if .isLinux }}
+  "terminal.integrated.env.linux": {
+    // Use the minimal prompt config inside VSCode terminals.
+    // "STARSHIP_CONFIG": {{ joinPath .chezmoi.homeDir ".config" "starship" "vscode.toml" | quote }}
+  },
+  {{ end }}
 }

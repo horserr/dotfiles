@@ -1,6 +1,13 @@
 # Environment variables shared by every interactive shell.
 # PATH is managed separately in path.sh.
 
+# Windows provides USERNAME, not USER, and bash/MSYS does not synthesize USER.
+# ble.sh's environment check needs it, so define it before 04-ble.sh loads.
+if [ -z "${USER:-}" ]; then
+	USER=$(id -un 2>/dev/null) || USER=${USERNAME:-}
+	[ -n "$USER" ] && export USER
+fi
+
 # 快速启动纯净版 nvim 编辑命令（保留基础高亮和语法）
 if command -v nvim >/dev/null 2>&1; then
 	export FCEDIT="nvim -u NORC"
