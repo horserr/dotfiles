@@ -12,7 +12,8 @@
   "window.density.editorTabHeight": "compact",
   "window.dialogStyle": "custom",
   "window.doubleClickIconToClose": true,
-  "window.menuBarVisibility": "toggle",
+  // fix: can still use mousemaster alt + h/j/k/l to navigate without menu bar steal focus
+  "window.menuBarVisibility": "hidden",
   "window.menuStyle": "inherit",
   "window.newWindowDimensions": "default",
   "window.newWindowProfile": "Default",

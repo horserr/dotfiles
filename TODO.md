@@ -1,13 +1,20 @@
 # TODO
 
+review ble, starship
+tssh
+
+fzf, yazi
+
+- fzf menu completion
+
 learn cron
 systemd --user + lingering + timers + socket activation
+
+npiperelay
 
 refactor:
 vscode refactor with pyrefly https://pyrefly.org/en/docs/IDE-features/
 pyrefly call showCallHierarchy typehierarchy
-
-learn tmux: <https://www.trmn.sh/guides/tmux-persistent-sessions>
 
 vscode terminal command separate from terminal
 
@@ -26,7 +33,6 @@ last
 understand gpu programming
 
 core dump
-tssh
 
 ssh private keys backup using bitwarden
 
@@ -43,7 +49,6 @@ remote display forwarding
 bookmark extension
 
 python debugpy cli
-
 
 use overbinding and conditional contribute to the global vspace commands
 
@@ -78,7 +83,6 @@ git remote set-url
 
 https://gist.github.com/laispace/666dd7b27e9116faece6
 
-vscode http https proxy
 bit warden 如何保存 ssh key?
 try linux gui x forwarding on windows
 
@@ -96,30 +100,12 @@ Start-Service ssh-agent
 
 // note: sshd should allow AllowStreamLocalForwarding
 
-try nix and devbox
-
 了解 ssh server configuration
 
-use cloud init to create wsl profile
-
-remote explorer view commands
 github codespace
-ssh wsl tunnel commands and settings
 
-add setting sync and cloud change
+add cloud change
 
-fzf, yazi
-
-vscode debug
-
-如何区分vscode 创建的 dev container 名称
-
-learn bash
-
-- how to organize bashrc
-  devcontainer to test chezmoi in docker
-
-- fzf menu completion
 - chat commands
 
 - find all reference view, rename symbol
@@ -135,7 +121,6 @@ github actions automatically add star for better search.
 
 learn jq to sort and extract json file
 
-通过 yazi 来管理文件
 使用 git submodule 添加 uia 和 vd 库
 了解：https://github.com/GorvGoyl/Autohotkey-Scripts-Windows，尝试添加几个
 了解 GitHub actions 和 codespace，尝试创建 my awesome list
