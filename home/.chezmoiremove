@@ -1,2 +1,6 @@
 {{- /* this file consists of those files to be removed */ -}}
 {{- /* same with ignore rules which are relative to home directory(~) */ -}}
+
+.inputrc
+.codex
+.config/fish
