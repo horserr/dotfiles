@@ -23,6 +23,7 @@ rules:
   - RULE-SET,telegram_non_ip,✈️ TELEGRAM
 
   # 流媒体
+  - RULE-SET,TIKTOK,ᕷ TikTok
   - RULE-SET,stream_non_ip,📹 STREAM
 
   # 微软（CDN 直连，服务走微软组）

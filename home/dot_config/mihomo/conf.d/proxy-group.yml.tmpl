@@ -14,6 +14,10 @@ url-youtube: &url-youtube
   url: "https://www.youtube.com"
   expected-status: "200-299"
 
+url-tiktok: &url-tiktok
+  url: "https://tiktok.com"
+  expected-status: "200-299"
+
 url-chatgpt: &url-chatgpt
   url: "https://chatgpt.com"
   expected-status: "200-299"
@@ -158,6 +162,11 @@ proxy-groups:
     proxies: ["DIRECT"]
     use: [A]
     default-selected: DIRECT
+
+  - name: "ᕷ TikTok"
+    <<: [*url-tiktok, *type-urltest, *XFilterHK]
+    hidden: true
+    use: [A]
 
   - name: "✈️ TELEGRAM"
     type: select
