@@ -10,3 +10,18 @@ current system is Linux, use bash to execute commands
 - envs/deps/projects: `uv` (new work; migrate an existing toolchain only when asked)
 - lint/format: `ruff`; types: `pyrefly`
 - Fix type errors at the root; keep changes inside the task's scope.
+
+# Subagent delegation
+
+Use subagents when work can be split into independent pieces that can run
+in parallel, or when a task would require reading many files/sources and I
+only need the conclusion. Do NOT use subagents for single-fact lookups, a
+file you already know the path to, or steps that depend on each other.
+
+When you delegate:
+- Launch independent subagents together in one message so they run concurrently.
+- Give each one a complete brief: the goal, relevant context, constraints,
+  and the exact format you want back. It hasn't seen this conversation.
+- Ask for a short, structured result (findings + evidence), not raw dumps.
+- Don't repeat work you've delegated. Wait for the result.
+- Verify important claims from subagents before presenting them as fact.
