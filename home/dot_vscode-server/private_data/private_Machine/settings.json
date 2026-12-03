@@ -5,6 +5,9 @@
   // therefore, no need for local proxy
   "http.useLocalProxyConfiguration": false,
 
+  // link: https://code.visualstudio.com/updates/v1_149#_keyboard-shortcuts-match-your-keyboard-layout-on-wayland
+  "keyboard.waylandKeymap": true,
+
   "dev.containers.dockerPath": "docker",
   "containers.containerClient": ""
 }
