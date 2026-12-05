@@ -4,6 +4,8 @@
 # tip: use the `alias` command to print all aliases.
 
 # --- shell ------------------------------------------------------------------
+alias which='type -a'
+
 alias reload='source ~/.bashrc'
 
 # unset variable
@@ -99,3 +101,29 @@ fi
 if [[ "$TERM_PROGRAM" == "vscode" ]]; then
 	alias coder='code -r'
 fi
+
+# duf: Modern replacement for df
+if command -v duf >/dev/null 2>&1; then
+	alias df='duf'
+	alias dfi='duf --inodes'
+else
+	alias df='df -h'
+	alias dfi='df -ih'
+fi
+
+# dust: Modern replacement for du
+if command -v dust >/dev/null 2>&1; then
+	alias du='dust --ignore-hidden'
+	alias dud='dust --ignore-hidden -d'
+	alias dui='du -i --max-depth=1'
+	alias dutop='du -F -n 10'
+else
+	alias du='du -h'
+	alias dud='du -h --max-depth=1'
+	alias dui='du -i --max-depth=1'
+	# Find largest files (top 10)
+	alias dutop='find . -type f -printf "%s %p\n" | sort -rn | head -10'
+fi
+
+# Check current directory size
+alias du.='/bin/du -sh .'
