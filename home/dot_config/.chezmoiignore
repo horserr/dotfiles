@@ -1,8 +1,5 @@
 {{ if not .isLinux }}
-{{ if .isPersonal }}
-homebrew/
 yazi/
-{{ end }}
 tmux/
 btop/
 systemd/

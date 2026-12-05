@@ -3,4 +3,5 @@
 
 .inputrc
 .codex
-.config/fish
+.config/fish/
+.config/homebrew/
