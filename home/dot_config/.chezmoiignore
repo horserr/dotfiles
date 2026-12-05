@@ -1,5 +1,6 @@
 {{ if not .isLinux }}
 yazi/
+dust/
 tmux/
 btop/
 systemd/
