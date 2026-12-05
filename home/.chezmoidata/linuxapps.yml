@@ -22,6 +22,11 @@ linuxapps:
       name:
         - age
         - age-keygen
+        - age-inspect
+        - age-plugin-batchpass
+        - age-plugin-pq
+        - age-plugin-tag
+        - age-plugin-tagpq
     - canonical: aria2
       name: aria2c
     # git signing key needs ssh keygen
