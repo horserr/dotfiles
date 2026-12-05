@@ -1,3 +1,4 @@
+#! /bin/env bash
 # Load every Windows-specific snippet from windows/.
 
 if [ "$OS" = "Windows_NT" ]; then

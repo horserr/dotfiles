@@ -1,3 +1,4 @@
+#! /bin/env bash
 # Aliases only, grouped by topic.
 # Functions live in functions.sh; chezmoi helpers in chezmoi.sh.
 # tip: use the `alias` command to print all aliases.

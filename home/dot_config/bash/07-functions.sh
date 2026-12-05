@@ -1,8 +1,9 @@
+#! /bin/env bash
 # General-purpose shell functions.
 # Tool-specific helpers live next to their tool (chezmoi.sh, windows/ssh.sh, ...).
 
 # remove all files and folders under a directory (default: current directory)
-rm-() {
+rm.() {
 	local target_dir="${1:-.}"
 
 	if [ ! -d "$target_dir" ]; then

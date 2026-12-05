@@ -1,3 +1,4 @@
+#! /bin/env bash
 # ble.sh configuration for interactive Bash.
 # This replaces the repository's former ~/.inputrc configuration.
 

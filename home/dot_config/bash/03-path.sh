@@ -1,3 +1,4 @@
+#! /bin/env bash
 # PATH management.
 # Entries are added only when the directory exists and is not already on PATH.
 

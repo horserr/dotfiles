@@ -1,3 +1,4 @@
+#! /bin/env bash
 # tmux
 
 if command -v "tmux" &>/dev/null; then

@@ -1,3 +1,4 @@
+#! /bin/env bash
 # Shell completion. Loaded after PATH so `command -v` sees installed tools.
 
 # system bash-completion

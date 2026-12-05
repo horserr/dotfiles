@@ -1,3 +1,4 @@
+#! /bin/env bash
 # Shell behavior: umask, bash options, history.
 # Readline settings (editing mode, completion-ignore-case, ...) belong in ~/.inputrc.
 

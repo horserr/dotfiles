@@ -1,3 +1,4 @@
+#! /bin/env bash
 sshCommand="ssh"
 sshAddCommand="ssh-add"
 sshKeyGenCommand="ssh-keygen"

@@ -1,3 +1,4 @@
+#! /bin/env bash
 # ~/.bash_profile: executed by bash(1) for login shells.
 # ~/.profile carries login-only settings (and sources ~/.bashrc on Linux);
 # ~/.bashrc is the interactive config and must load on Windows too.

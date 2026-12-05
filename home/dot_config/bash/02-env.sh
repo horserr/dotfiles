@@ -1,3 +1,4 @@
+#! /bin/env bash
 # Environment variables shared by every interactive shell.
 # PATH is managed separately in path.sh.
 

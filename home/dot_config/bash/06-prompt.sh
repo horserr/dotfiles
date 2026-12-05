@@ -1,3 +1,4 @@
+#! /bin/env bash
 # Prompt: starship when installed, otherwise a plain prompt.
 
 # set variable identifying the chroot we work in (used in the fallback prompt)

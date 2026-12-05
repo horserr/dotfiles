@@ -1,3 +1,4 @@
+#! /bin/env bash
 # chezmoi aliases and helpers.
 
 if command -v "chezmoi" &>/dev/null; then
