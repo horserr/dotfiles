@@ -1,0 +1,6 @@
+{
+  // jackiotyu.browser-bookmark
+  "$help": "https://github.com/jackiotyu/vscode-browser-bookmark",
+  "browser-bookmark.defaultOpenWith": "external",
+  "browser-bookmark.internalBrowserOpenCommand": "simpleBrowser.api.open"
+}

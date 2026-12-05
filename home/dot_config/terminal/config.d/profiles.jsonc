@@ -85,6 +85,22 @@
         "tabTitle": "sudo"
       },
       {
+        "name": "tssh",
+        "commandline": "%USERPROFILE%/scoop/shims/tssh.exe",
+        "guid": "{39fac680-1dd8-482d-8e28-3fc5069a91fb}",
+        "icon": "%USERPROFILE%/.config/.dotfiles/assets/icons/cherry.png",
+        "tabTitle": "TSSH",
+        "tabColor": "#7EBBAA"
+      },
+      {
+        "name": "tssh work",
+        "commandline": "%USERPROFILE%/scoop/shims/tssh.exe work",
+        "guid": "{bfe2aac7-95ae-4d83-b3a8-551e3ce4d3cf}",
+        "icon": "%USERPROFILE%/.config/.dotfiles/assets/icons/cherry.png",
+        "tabTitle": "WORK",
+        "tabColor": "#7EBBAA"
+      },
+      {
         "name": "WSL default",
         // wsl default
         "bellSound": "%USERPROFILE%/.config/.dotfiles/assets/bells/Hero.wav",

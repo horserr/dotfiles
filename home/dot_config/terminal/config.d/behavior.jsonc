@@ -1,4 +1,6 @@
 {
+  // "launchMode": "default",
+  "launchMode": "maximized",
   "startupActions": "",
 
   "alwaysOnTop": false,
@@ -6,7 +8,8 @@
   "alwaysShowTabs": false,
   "autoHideWindow": false,
 
-  "firstWindowPreference": "persistedWindowLayout",
+  // "firstWindowPreference": "persistedWindowLayout",
+  "firstWindowPreference": "defaultProfile",
 
   "centerOnLaunch": true,
 
