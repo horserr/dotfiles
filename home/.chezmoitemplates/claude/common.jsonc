@@ -125,6 +125,7 @@
     "pyrefly@dotfiles": true,
     "python-toolchain@dotfiles": true,
     "research@dotfiles": true,
+    "docker-usage@dotfiles": true,
     "skill-creator@claude-plugins-official": true,
     // "github@claude-plugins-official": true,
   },

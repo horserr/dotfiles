@@ -1,0 +1,10 @@
+{
+  "name": "docker-usage",
+  "version": "0.1.0",
+  "description": "Read-only Docker container activity checks for servers and workstations.",
+  "author": {
+    "name": "horserr"
+  },
+  "license": "MIT",
+  "keywords": ["docker", "containers", "monitoring", "usage", "server"]
+}

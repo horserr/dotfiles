@@ -28,6 +28,12 @@
       "source": "./python-toolchain",
       "description": "Python toolchain guidance: uv for environments, dependencies, scripts, and tools; ruff for linting and formatting",
       "version": "0.1.1"
+    },
+    {
+      "name": "docker-usage",
+      "source": "./docker-usage",
+      "description": "Read-only Docker activity checks for servers and workstations",
+      "version": "0.1.0"
     }
   ]
 }
