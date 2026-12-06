@@ -60,18 +60,43 @@ if [ -x /usr/bin/dircolors ]; then
 	alias egrep='egrep --color=auto'
 fi
 
-if command -v "eza" &>/dev/null; then
-	# basic replacement
-	alias ls='eza --icons=always'
-	# long list, group view
-	alias ll='eza -lg --git --group-directories-first --icons=always'
-	# list all
-	alias la='eza -a --icons=always'
-	# ultimate detailed view
-	alias lla='eza -lag --git --group-directories-first --icons=always'
-	# tree view
-	alias lt='eza --tree --level=2 --icons=always'
+# Modern directory listing with eza
+if command -v eza >/dev/null 2>&1; then
+	# Shared options
+	_EZA_ICONS="--icons=auto"
+	_EZA_GIT="--git"
+	_EZA_SIZE="--total-size"
+	_EZA_GROUP="--group-directories-first"
+
+	# Basic listing
+	alias ls='eza --icons=auto'
+	alias la='eza -a --icons=auto'
+
+	# Long listing
+	alias ll='eza -lg --git --total-size --group-directories-first --icons=auto'
+	alias lla='eza -lag --git --total-size --group-directories-first --icons=auto'
+
+	# Directories only
+	alias lsd='eza -D --icons=auto'
+	alias lld='eza -lD --git --sort=size --total-size --icons=auto'
+
+	# Current directory information
+	alias ls.='eza -ld --git --total-size --icons=auto .'
+	alias ll.='eza -ld --git --total-size --icons=auto .'
+
+	# Tree views
+	alias lt='eza --tree --level=2 --icons=auto'
+	alias llt='eza --tree --level=2 -l --sort=size --total-size --icons=auto'
+	alias lT='eza --tree --icons=auto'
+
+	# Hidden files and directories
+	alias lah='eza -lah --total-size --git --icons=auto'
+
+	# Sorting
+	alias ltime='eza -l --sort=modified --icons=auto'
+	alias lsize='eza -l --sort=size --total-size --icons=auto'
 else
+	# GNU/Linux fallback
 	alias ls='ls --color=auto'
 	alias ll='ls -alF'
 	alias la='ls -A'

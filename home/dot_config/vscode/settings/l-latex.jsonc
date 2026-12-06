@@ -1,5 +1,5 @@
 {
-  "$ref": "https://github.com/James-Yu/LaTeX-Workshop/wiki",
+  "$docs": "https://github.com/James-Yu/LaTeX-Workshop/wiki",
 
   "[latex]": {
     "editor.defaultFormatter": "James-Yu.latex-workshop"
