@@ -22,7 +22,7 @@ cd "$root" 2>/dev/null || exit 0
 output="$(pyrefly check --color=never --output-format=min-text 2>&1)"
 status=$?
 
-if [ "$status" -eq 0 ]; then
+if [ "$status" -eq 0 ] || [[ "$output" == *"No Python files matched patterns"* ]]; then
   rm -f "$marker" "$counter"
   exit 0
 fi
