@@ -109,6 +109,9 @@
     // claude using powershell on Windows
     "CLAUDE_CODE_USE_POWERSHELL_TOOL": {{ ternary "1" "0" .isWindows | quote }},
 
+    // skip --dangerously-skip-permissions cannot be used with root/sudo privileges for security reasons
+    "IS_SANDBOX": {{ ternary "1" "0" .isEphemeral | quote }},
+
     "NTFY_APPROVALS_APPROVE": "0",
   },
   "enabledPlugins": {
