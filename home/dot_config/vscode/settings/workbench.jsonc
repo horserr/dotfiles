@@ -17,7 +17,7 @@
   "workbench.commandPalette.showAskInChat": false,
   // link: https://code.visualstudio.com/docs/languages/markdown#_use-the-markdown-preview-only-for-diffs
   "workbench.diffEditorAssociations": {
-    "*.md": "vscode.markdown.preview.editor"
+    "*.md": "vscode.markdown.preview.editor",
   },
   "workbench.editor.alwaysShowEditorActions": false,
   "workbench.editor.autoLockGroups": {
@@ -124,9 +124,6 @@
   "workbench.editor.useModal": "off",
   // wrap tabs
   "workbench.editor.wrapTabs": true,
-  "workbench.editorAssociations": {
-    "*.copilotmd": "vscode.markdown.preview.editor"
-  },
   // SIGNIFICANT large file confirmation
   "workbench.editorLargeFileConfirmation": 10,
   "workbench.experimental.cloudChanges.partialMatches.enabled": true,
