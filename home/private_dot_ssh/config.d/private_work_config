@@ -12,14 +12,14 @@ Host swork
 
     IdentityFile ~/.ssh/work
 
-Host robotwin
+Host container
     Tag WORK
-    User root
+    User ubuntu
     HostName localhost
     Port 2222
 
     IdentityFile ~/.ssh/work
-    IdentitiesOnly no
+    IdentitiesOnly yes
 
     ProxyJump work
 
