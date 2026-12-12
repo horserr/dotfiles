@@ -5,11 +5,15 @@
 {{ if not .isLinux }}
 .chezmoiscripts/linux/**
 .chezmoiexternals/linux.toml.tmpl
-.vscode-server/
 
 .inputrc
 .profile
 .zshrc
+{{ end }}
+
+# only apply vscode server setting when not in devcontainer, as devcontainer.json offers customization for the vscode server settings
+{{ if or (not .isLinux) .isEphemeral }}
+.vscode-server/
 {{ end }}
 
 {{ if not .isWindows -}}
