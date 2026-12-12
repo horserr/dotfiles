@@ -155,6 +155,11 @@ color = "auto"
 encryption = "age" # age, gpg, transparent
 sourceDir = "~/.config/.dotfiles"
 
+# move chezmoi cache dir onto the same chezmoi folder, avoiding docker volume conflict
+{{ if .isEphemeral }}
+cacheDir = "~/.config/chezmoi/cache"
+{{ end }}
+
 format = "json"
 mode = "file"
 
