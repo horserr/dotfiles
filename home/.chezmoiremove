@@ -2,6 +2,7 @@
 {{- /* same with ignore rules which are relative to home directory(~) */ -}}
 
 .inputrc
+.blerc
 .codex
 .config/fish/
 .config/homebrew/

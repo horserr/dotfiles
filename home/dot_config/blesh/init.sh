@@ -35,6 +35,10 @@ set -o vi
 builtin bind 'set vi-ins-mode-string \1\e[6 q\2'
 builtin bind 'set vi-cmd-mode-string \1\e[2 q\2'
 
+function ble/widget/my/execute {
+	ble/widget/accept-line
+}
+
 # Readable replacements for the old Readline macros.
 function ble/widget/dotfiles/vi-sudo {
   ble/widget/beginning-of-line
@@ -90,6 +94,9 @@ function blerc/vim-load-hook {
   # normal mode).
   ble-bind -m vi_imap --cursor 6
   ble-bind -m vi_nmap --cursor 2
+
+	# X to execute current command in normal mode
+	ble-bind -m vi_nmap -f X my/execute
 
   # Normal-mode history and movement bindings.
   ble-bind -m vi_nmap -f 'k' history-search-backward
