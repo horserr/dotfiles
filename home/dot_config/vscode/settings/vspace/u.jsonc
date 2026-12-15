@@ -13,8 +13,8 @@
   // vscode-python-web-wasm.debug.runEditorContents
   // vscode-python-web-wasm.debug.debugEditorContents
   {
-    "key": "languageId:python",
-    "name": "Python",
+    "key": "u",
+    "name": "UV/Python",
     "type": "bindings",
     "bindings": [
       // space select interpreter
@@ -37,7 +37,7 @@
       // < python repl
       {
         "key": "<",
-        "name": "Start REPL",
+        "name": "+Start REPL",
         "icon": "repl",
         "type": "bindings",
         "bindings": [
@@ -68,16 +68,16 @@
           {
             "key": "r",
             "name": "run/execute file in terminal",
-            "icon": "terminal",
+            "icon": "file",
             "type": "command",
             // "command": "python.execInTerminal"
             "command": "uv.runScript"
           },
           // t run tool
           {
-            "key": "r",
+            "key": "t",
             "name": "run tool",
-            "icon": "terminal",
+            "icon": "tools",
             "type": "command",
             "command": "uv.runTool"
           },
@@ -137,7 +137,7 @@
       // u upgrade
       {
         "key": "u",
-        "name": "Upgrade/Sync",
+        "name": "+Upgrade/Sync",
         "icon": "getting-started-setup",
         "type": "bindings",
         "bindings": [
