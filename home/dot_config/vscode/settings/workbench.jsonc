@@ -4,6 +4,9 @@
   "workbench.activityBar.compact": true,
   "workbench.activityBar.location": "bottom",
 
+  // Controls whether middle-clicking a link in chat or the Markdown editor opens the target in a modal editor overlay.
+  "workbench.editor.openLinksInModalOnMiddleClick": true,
+
   "workbench.cloudChanges.autoResume": "onReload",
   "workbench.colorCustomizations": {
     // NOTE: use this command to view current theme color workbench.action.generateColorTheme
@@ -17,7 +20,7 @@
   "workbench.commandPalette.showAskInChat": false,
   // link: https://code.visualstudio.com/docs/languages/markdown#_use-the-markdown-preview-only-for-diffs
   "workbench.diffEditorAssociations": {
-    "*.md": "vscode.markdown.preview.editor",
+    "*.md": "vscode.markdown.preview.editor"
   },
   "workbench.editor.alwaysShowEditorActions": false,
   "workbench.editor.autoLockGroups": {
