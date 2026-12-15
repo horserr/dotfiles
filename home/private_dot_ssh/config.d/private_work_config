@@ -13,7 +13,7 @@ Host swork
     IdentityFile ~/.ssh/work
 
 Host container
-    Tag WORK
+    Tag WORK-debugpy
     User ubuntu
     HostName localhost
     Port 2222
@@ -25,4 +25,4 @@ Host container
 
     # don't display know host warning every time the container was rebuilt
     StrictHostKeyChecking no
-    UserKnownHostsFile /dev/null
+    # UserKnownHostsFile /dev/null

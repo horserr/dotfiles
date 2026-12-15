@@ -1,6 +1,11 @@
 # ssh config: https://man7.org/linux/man-pages/man5/ssh_config.5.html
 
+# -G configuration dump
 # USE `ssh -G <host>` to display parsed configuration
+
+# -P <tag> (Tag Selection)
+# USE `ssh -G -P <tag> <host>` to display parsed configuration with tag
+# e.g. ssh -G -P prod myserver | grep -E '^(user|port|identityfile) '
 
 # file permission: only read and write by the user
 # chmod 600 ~/.ssh/config
@@ -31,7 +36,7 @@ Match all
     StrictHostKeyChecking ask
 
     # don't show host in plain text
-    HashKnownHosts yes
+    HashKnownHosts {{ ternary "yes" "no" .isRemote }}
 
     # automaticlly add keys, and remove after 1 day
     # AddKeysToAgent 1d
@@ -81,7 +86,7 @@ Host termux
     # locaPort (ip within remote machine):remotePort
     # LocalForward
 
-    # open ports on local
+    # open ports on local SOCKS4/SOCKS5
     # localPort
     # DynamicForward
 
@@ -102,13 +107,12 @@ Match tagged PLATFORM
     # ProxyCommand nc -X 5 -x 127.0.0.1:7890 %h %p
 {{ end }}
 
-Match tagged WORK
+Match tagged WORK*,CLOUD*
     Compression yes
     ForwardAgent yes
 
-Match tagged CLOUD
-    Compression yes
-    ForwardAgent yes
+Match tagged *debugpy*
+    LocalForward 5678 127.0.0.1:5678
 
 Match final
     # try (optionally from ssh agent) keys, specified in this configuration file, without the whole set of keys (stored in ssh agent).
