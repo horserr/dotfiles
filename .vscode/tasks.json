@@ -72,6 +72,7 @@
     //   "command": "chezmoi dump ~/.config/vscode/settings.json",
     //   "detail": "print every resolved chezmoi configuration value, link: https://www.chezmoi.io/reference/commands/dump/"
     // },
+    // chezmoi execute template
     {
       "label": "chezmoi: Execute Template",
       "type": "shell",
@@ -140,12 +141,14 @@
       "command": "chezmoi --refresh-externals apply",
       "detail": "force a re-download of external archives, then apply"
     },
+    // vscode list extensions
     {
       "label": "code: List Extensions",
       "type": "shell",
       "command": "code --list-extensions",
       "detail": "list the installed VS Code extensions"
     },
+    // git force push
     {
       "label": "git: Force Push",
       "type": "shell",

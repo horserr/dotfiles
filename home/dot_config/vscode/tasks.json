@@ -3,6 +3,29 @@
   // for the documentation about the tasks.json format
   "version": "2.0.0",
   "tasks": [
+    // uv find python interpreter path
+    {
+      "label": "uv: find python interpreter path",
+      "type": "shell",
+      "command": "uv",
+      "args": [
+        "run",
+        "--no-sync",
+        "python",
+        "-c",
+        "\"import sys; print(sys.prefix)\""
+      ],
+      "detail": "check python interpreter path When UV_PROJECT_ENVIRONMENT is set",
+      "icon": { "id": "python" },
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": true,
+        "panel": "shared",
+        "showReuseMessage": true,
+        "clear": false
+      }
+    },
     // git add current file
     {
       // why create this command given existing git.add vscode command
@@ -439,26 +462,6 @@
         "echo": true,
         "reveal": "silent",
         "focus": false,
-        "panel": "shared",
-        "showReuseMessage": true,
-        "clear": false
-      }
-    },
-    {
-      "label": "workspace: Project Tree",
-      "type": "shell",
-      "command": "tree -a",
-      "windows": {
-        // for ascii character
-        // "command": "tree /f /a"
-        "command": "Get-ChildItem -Recurse | clip"
-      },
-      "detail": "print the project tree (Windows: copy it to the clipboard)",
-      "icon": { "id": "key" },
-      "presentation": {
-        "echo": true,
-        "reveal": "always",
-        "focus": true,
         "panel": "shared",
         "showReuseMessage": true,
         "clear": false
