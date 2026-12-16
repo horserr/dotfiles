@@ -58,38 +58,6 @@
             "type": "command",
             "command": "workbench.action.debug.selectDebugSession"
           },
-          // . start debug
-          {
-            "key": ".",
-            "name": "Start debug",
-            "icon": "debug-start",
-            "type": "bindings",
-            "bindings": [
-              // space select and start debug
-              {
-                "key": " ",
-                "name": "Start debug with selection",
-                "icon": "debug-breakpoint-log",
-                "type": "command",
-                "command": "workbench.action.debug.selectandstart"
-              },
-              {
-                "key": ".",
-                "name": "Start debug",
-                "icon": "debug-start",
-                "type": "command",
-                "command": "workbench.action.debug.start"
-              },
-              // > run without debugging
-              {
-                "key": ">",
-                "name": "Run without debugging",
-                "icon": "run",
-                "type": "command",
-                "command": "workbench.action.debug.run"
-              }
-            ]
-          },
           // / stop debug
           {
             "key": "/",
@@ -172,6 +140,39 @@
             "icon": "strikethrough",
             "type": "command",
             "command": "workbench.action.debug.terminateThread"
+          }
+        ]
+      },
+      // r start debug
+      {
+        "key": "r",
+        "name": "+Run",
+        "icon": "debug-start",
+        "type": "bindings",
+        "bindings": [
+          // r start debug
+          {
+            "key": "r",
+            "name": "Start debug",
+            "icon": "debug-start",
+            "type": "command",
+            "command": "workbench.action.debug.start"
+          },
+          // space select and start debug
+          {
+            "key": " ",
+            "name": "Start debug with selection",
+            "icon": "debug-breakpoint-log",
+            "type": "command",
+            "command": "workbench.action.debug.selectandstart"
+          },
+          // > run without debugging
+          {
+            "key": ">",
+            "name": "Run without debugging",
+            "icon": "run",
+            "type": "command",
+            "command": "workbench.action.debug.run"
           }
         ]
       },

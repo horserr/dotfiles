@@ -1,7 +1,40 @@
 {
   // Global debug launch configuration. Should be used as an alternative to 'launch.json' that is shared across workspaces.
   "launch": {
-    "configurations": [],
+    "configurations": [
+      // python current file
+      {
+        "name": "py",
+        "type": "debugpy",
+        "request": "launch",
+        "program": "${file}",
+        "console": "internalConsole",
+        "args": "${command:pickArgs}"
+      },
+      {
+        "name": "node",
+        "type": "node",
+        "request": "launch",
+        "console": "internalConsole",
+        "program": "${file}"
+      },
+      {
+        "name": "docker",
+        "type": "dockerfile",
+        "request": "launch",
+        "dockerfile": "Dockerfile",
+        "contextPath": "${workspaceFolder}",
+        "stopOnEntry": false,
+      },
+      {
+        "name": "vscode extension: Launch Extension",
+        "args": ["--extensionDevelopmentPath=${workspaceFolder}"],
+        "outFiles": ["${workspaceFolder}/out/**/*.js"],
+        "preLaunchTask": "npm",
+        "request": "launch",
+        "type": "extensionHost"
+      }
+    ],
     "compounds": []
   }
 }
