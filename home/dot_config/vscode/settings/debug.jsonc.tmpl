@@ -17,7 +17,7 @@
   // Controls whether to confirm when the window closes if there are active debug sessions.
   //  - never: Never confirm.
   //  - always: Always confirm if there are debug sessions.
-  "debug.confirmOnExit": "never",
+  "debug.confirmOnExit": "always",
 
   // Controls whether suggestions should be accepted on Enter in the Debug Console. Enter is also used to evaluate whatever is typed in the Debug Console.
   "debug.console.acceptSuggestionOnEnter": "off",
@@ -63,7 +63,7 @@
   "debug.gutterMiddleClickAction": "logpoint",
 
   // Hide 'Start Debugging' control in title bar of 'Run and Debug' view while debugging is active. Only relevant when `debug.toolBarLocation` is not `docked`.
-  "debug.hideLauncherWhileDebugging": false,
+  "debug.hideLauncherWhileDebugging": true,
 
   // Hide the warning shown when a `preLaunchTask` has been running for a while.
   "debug.hideSlowPreLaunchWarning": false,
@@ -94,7 +94,7 @@
   //  - allEditorsInActiveGroup: Save all editors in the active group before starting a debug session.
   //  - nonUntitledEditorsInActiveGroup: Save all editors in the active group except untitled ones before starting a debug session.
   //  - none: Don't save any editors before starting a debug session.
-  "debug.saveBeforeStart": "allEditorsInActiveGroup",
+  "debug.saveBeforeStart": "nonUntitledEditorsInActiveGroup",
 
   // Controls whether breakpoints should be shown in the overview ruler.
   "debug.showBreakpointsInOverviewRuler": true,
@@ -106,7 +106,7 @@
   //  - never: Never show debug item in status bar
   //  - always: Always show debug item in status bar
   //  - onFirstSessionStart: Show debug item in status bar only after debug was started for the first time
-  "debug.showInStatusBar": "onFirstSessionStart",
+  "debug.showInStatusBar": "never",
 
   // Controls whether the debug sub-sessions are shown in the debug tool bar. When this setting is false the stop command on a sub-session will also stop the parent session.
   "debug.showSubSessionsInToolBar": true,
