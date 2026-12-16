@@ -17,22 +17,26 @@
   // ctrl+shift+j scroll down
   {
     "key": "ctrl+shift+j",
-    "command": "workbench.action.terminal.scrollDown"
+    "command": "workbench.action.terminal.scrollDown",
+    "when": "terminalFocus"
   },
   // ctrl+shift+k scroll up
   {
     "key": "ctrl+shift+k",
-    "command": "workbench.action.terminal.scrollUp"
+    "command": "workbench.action.terminal.scrollUp",
+    "when": "terminalFocus"
   },
   // ctrl+shift+l scroll next command
   {
     "key": "ctrl+shift+l",
-    "command": "workbench.action.terminal.scrollToNextCommand"
+    "command": "workbench.action.terminal.scrollToNextCommand",
+    "when": "terminalFocus"
   },
   // ctrl+shift+h scroll previous command
   {
     "key": "ctrl+shift+h",
-    "command": "workbench.action.terminal.scrollToPreviousCommand"
+    "command": "workbench.action.terminal.scrollToPreviousCommand",
+    "when": "terminalFocus"
   },
   // terminal native whichkey
   {

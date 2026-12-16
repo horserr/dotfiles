@@ -1,0 +1,20 @@
+[
+  {
+    // when in debug mode and vim normal mode, K for debug hover
+    "key": "shift+k",
+    "command": "editor.debug.action.showDebugHover",
+    "when": "editorTextFocus && inDebugMode && vim.mode == 'Normal'"
+  },
+  {
+    // when in vim normal mode but not debug mode, K for definition hover
+    "key": "shift+k",
+    "command": "editor.action.showDefinitionPreviewHover",
+    "when": "editorTextFocus && !inDebugMode && vim.mode == 'Normal'"
+  },
+  {
+    // when in vim normal mode, ctrl+K for parameter hover
+    "key": "ctrl+shift+k",
+    "command": "editor.action.triggerParameterHints",
+    "when": "editorTextFocus && vim.mode == 'Normal'"
+  },
+]
