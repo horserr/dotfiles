@@ -3,21 +3,42 @@
   font-family: "Cascadia Code", "Segoe UI", sans-serif !important;
 }
 
+/* Targets all collapsible sidebar section headers (Explorer, Search, Source Control, etc.) */
+.monaco-pane-view .pane > .pane-header h3.title {
+  font-size: 17px !important; /* Replace with your desired size */
+}
+
 /* 针对侧边栏（Primary Sidebar）的内容文字大小 */
 .monaco-workbench .part.sidebar .content {
   font-size: 16px !important;
 }
 
-/* 针对侧边栏每个面板的标题大小（如“资源管理器”、“搜索”） */
-.monaco-pane-view .pane > .pane-header {
-  font-size: 18px !important;
-  font-weight: bold;
-  /* 增加辨识度 */
+/* Targets the top title of all primary and secondary sidebars */
+.part.sidebar .composite.title > .title-label h2 {
+  font-size: 13px !important;
+}
+
+.debug-pane .scope {
+  font-size: smaller !important;
+}
+.debug-pane .monaco-list-row .expression, .debug-hover-widget .monaco-list-row .expression {
+  font-size: medium !important;
 }
 
 /* 针对聊天输入框等特定区域 */
 .chat-input-container .view-lines.monaco-mouse-cursor-text {
   font-size: 18px !important;
+}
+
+/* format whichkey
+Colorize entries starting with a `+` differently */
+.quick-input-widget > .quick-input-list .monaco-list-row[aria-label*=" +"] {
+  .label-name {
+    font-weight: bold !important;
+  }
+  .label-description {
+    color: var(--vscode-editorLightBulb-foreground) !important;
+  }
 }
 
 /* copied from: https://github.com/willfore/vscode_operator_mono_lig/blob/master/vscode_style.css */

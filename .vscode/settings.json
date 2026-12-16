@@ -3,6 +3,9 @@
   // "editor.glyphMargin": false,
   // "editor.lineNumbers": "interval",
 
+  // set this for debugging command palatte
+  // "workbench.quickOpen.closeOnFocusLost": false,
+
   // catppuccin-icons list: https://github.com/catppuccin/vscode-icons/tree/main/icons/mocha
   // Files with the `spec.ts` extension will have the `typescript-test` icon.
   // "chat.disableAIFeatures": false,

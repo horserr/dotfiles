@@ -9,13 +9,17 @@
     ".codeblock",
     ".prism [class*='language-']"
   ],
+  "custom-ui-style.stylesheet": {
+    ":root": {
+      "--vscode-font-size": "16px !important",
+      "--vscode-fontSize-label1": "15px !important"
+    }
+  },
   "custom-ui-style.webview.stylesheet": {
     ":root": {
-      "--vscode-font-size": "16px !important"
-    },
-    // format whichkey
-    // Colorize entries starting with a `+` differently
-    ".quick-input-widget > .quick-input-list .monaco-list-row[aria-label*=\" +\"] .label-description": "color: #8ec07c;"
+      "--vscode-font-size": "16px !important",
+      "--vscode-fontSize-label1": "15px !important"
+    }
   }
 }
 // SAMPLE
