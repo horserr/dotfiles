@@ -64,12 +64,20 @@
     "when": "listFocus && !treeFindOpen && !inputFocus && !treestickyScrollFocused"
   },
   {
-    "key": "h",
+    "key": "z",
     "command": "whichkey.show",
     "args": [
-      // h collapse
+      // z toggle expand
       {
-        "key": "h",
+        "key": "z",
+        "name": "toggle expand",
+        "icon": "activate-breakpoints",
+        "type": "command",
+        "command": "list.toggleExpand"
+      },
+      // c collapse
+      {
+        "key": "c",
         "name": "collapse",
         "icon": "collapse-all-compact",
         "type": "command",
@@ -79,7 +87,7 @@
       // this command recursively collapse all folders under the selection/highlight
       {
         "key": "r",
-        "name": "collapse",
+        "name": "collapse recursively",
         "icon": "collapse-all-compact",
         "type": "command",
         "command": "list.collapseAllToFocus"
@@ -93,7 +101,32 @@
         "command": "list.collapseAll"
       }
     ],
-    "when": "listFocus && !inputFocus && !treestickyScrollFocused"
+    "when": "listFocus && !editorAreaFocus && !inputFocus && !treestickyScrollFocused"
+  },
+  // fix for breadcrumbs and debug hover list navigation
+  // z z toggle expand
+  {
+    "key": "z z",
+    "command": "list.toggleExpand",
+    "when": "listFocus && editorAreaFocus && !inputFocus && !treestickyScrollFocused"
+  },
+  // z c collapse
+  {
+    "key": "z c",
+    "command": "list.collapse",
+    "when": "listFocus && editorAreaFocus && !inputFocus && !treestickyScrollFocused"
+  },
+  // z r collase recursively
+  {
+    "key": "z r",
+    "command": "list.collapseAllToFocus",
+    "when": "listFocus && editorAreaFocus && !inputFocus && !treestickyScrollFocused"
+  },
+  // z a collapse all
+  {
+    "key": "z a",
+    "command": "list.collapseAll",
+    "when": "listFocus && editorAreaFocus && !inputFocus && !treestickyScrollFocused"
   },
   /*   shift+h hover
   tip: use editor.action.accessibleView to view hover in accessible view */
@@ -138,9 +171,9 @@
     "command": "list.focusUp",
     "when": "listFocus && !inputFocus && !treestickyScrollFocused"
   },
-  // p focus parent
+  // h focus parent
   {
-    "key": "p",
+    "key": "h",
     "command": "list.focusParent",
     "when": "listFocus && !inputFocus && !treestickyScrollFocused"
   },
