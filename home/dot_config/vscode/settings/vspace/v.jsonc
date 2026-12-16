@@ -507,6 +507,14 @@
             "type": "command",
             "command": "git.blame.toggleEditorDecoration"
           },
+          // c toggle coverage decoration
+          {
+            "key": "c",
+            "name": "Toggle inline coverage editor decoration",
+            "icon": "coverage",
+            "type": "command",
+            "command": "testing.toggleInlineCoverage"
+          },
           // w render whitespace
           {
             "key": "w",
@@ -515,6 +523,7 @@
             "type": "command",
             "command": "editor.action.toggleRenderWhitespace"
           },
+          // m toggle minimap
           {
             "key": "m",
             "name": "Toggle minimap",

@@ -192,25 +192,30 @@
         "type": "command",
         "command": "workbench.action.gotoLine"
       },
-      // x open quick diff
+      // t test
       {
-        "key": "x",
-        "name": "open quick diff",
-        "icon": "arrow-down",
-        "type": "command",
-        "command": "runCommands",
-        "args": {
-          "commands": [
-            "editor.action.dirtydiff.next",
-            "toggleQuickDiffWidgetFocus",
-            {
-              "command": "cursorMove",
-              "args": {
-                "to": "viewPortBottom"
-              }
-            }
-          ]
-        }
+        "key": "t",
+        "name": "+Goto Test",
+        "icon": "test-results-icon",
+        "type": "transient",
+        "bindings": [
+          // j goto next missed line
+          {
+            "key": "j",
+            "name": "goto next missed line",
+            "icon": "inline-suggestion-hints-next",
+            "type": "command",
+            "command": "testing.coverage.goToNextMissedLine"
+          },
+          // k goto previous missed line
+          {
+            "key": "k",
+            "name": "goto previous missed line",
+            "icon": "inline-suggestion-hints-previous",
+            "type": "command",
+            "command": "testing.coverage.goToPreviousMissedLine"
+          }
+        ]
       },
       // n goto next symbol
       {

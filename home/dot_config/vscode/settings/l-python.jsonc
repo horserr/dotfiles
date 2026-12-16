@@ -115,7 +115,7 @@
   "python-envs.defaultPackageManager": "ms-python.python:pip",
 
   // Absolute paths to search for Python environments across all workspaces. Use for shared environment folders like `~/envs`.
-  "python-envs.globalSearchPaths": [],
+  "python-envs.globalSearchPaths": ["/opt/uv/venv"],
 
   // The list of Python projects.
   "python-envs.pythonProjects": [],

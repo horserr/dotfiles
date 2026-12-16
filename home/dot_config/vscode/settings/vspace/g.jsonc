@@ -80,6 +80,26 @@
           }
         ]
       },
+      // g open quick diff
+      {
+        "key": "g",
+        "name": "open quick diff",
+        "icon": "arrow-down",
+        "type": "command",
+        "command": "runCommands",
+        "args": {
+          "commands": [
+            "editor.action.dirtydiff.next",
+            "toggleQuickDiffWidgetFocus",
+            {
+              "command": "cursorMove",
+              "args": {
+                "to": "viewPortBottom"
+              }
+            }
+          ]
+        }
+      },
       // s status
       {
         "key": "s",

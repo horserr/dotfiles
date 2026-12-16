@@ -1,0 +1,34 @@
+[
+  // not understand
+  // testing.toggleInlineCoverage
+  // testing.toggleInlineTestOutput
+  // testing.toggleTestingPeekHistory
+
+  // note: basically same with ./e-reference.jsonc
+  // when clause:
+  // testing.isInPeek
+  // testing.isPeekVisible
+  {
+    // when focus test list, ctrl+j to navigate
+    "key": "ctrl+j",
+    "command": "testing.goToNextMessage",
+    "when": "testing.isPeekVisible"
+  },
+  {
+    // when focus test list, ctrl+k to navigate
+    "key": "ctrl+k",
+    "command": "testing.goToPreviousMessage",
+    "when": "testing.isPeekVisible"
+  },
+  // default keybindings
+  {
+    "key": "alt+enter",
+    "command": "testing.editFocusedTest",
+    "when": "focusedView == 'workbench.view.testing'"
+  },
+  {
+    "key": "escape",
+    "command": "editor.closeTestPeek",
+    "when": "testing.isInPeek && !config.editor.stablePeek || testing.isPeekVisible && !config.editor.stablePeek"
+  }
+]
