@@ -2,20 +2,143 @@
   // Global debug launch configuration. Should be used as an alternative to 'launch.json' that is shared across workspaces.
   "launch": {
     "configurations": [
-      // python current file
+      // debugpy configuration constraint: Only one of program, module, or code should be used at a time.
+      // py
       {
         "name": "py",
         "type": "debugpy",
         "request": "launch",
         "program": "${file}",
+        "args": "${command:pickArgs}",
+        "purpose": ["debug-in-terminal"],
+        "justMyCode": true,
+        "stopOnEntry": true,
+
         "console": "internalConsole",
-        "args": "${command:pickArgs}"
+        "internalConsoleOptions": "openOnSessionStart",
+
+        "subProcess": true,
+        "python": "${command:python.interpreterPath}",
+
+        // useful for fastapi or flask
+        // "autoReload": {},
+
+        "cwd": "${workspaceFolder}",
+        "env": {},
+        "envFile": "${workspaceFolder}/.env",
+
+        // The GUI event loop that's going to run. Possible values: "matplotlib", "wx", "qt", "none", or a custom function that'll be imported and run.
+        "guiEventLoop": "matplotlib",
+        "logToFile": false,
+        // "postDebugTask": ,
+        // "preLaunchTask": ,
+
+        // remote debugging
+        // "pathMappings": [],
+
+        "showReturnValue": true,
+        "sudo": false,
+
+        "consoleName": "debugpy",
+        "presentation": {
+          "hidden": false,
+          "group": "",
+          "order": 1
+        }
       },
+      // py: module
+      {
+        "name": "py: module",
+        "type": "debugpy",
+        "request": "launch",
+        "module": "${input:py-module}",
+        "args": "${command:pickArgs}",
+        "purpose": ["debug-in-terminal"],
+        "justMyCode": true,
+        "stopOnEntry": true,
+
+        "console": "internalConsole",
+        "internalConsoleOptions": "openOnSessionStart",
+
+        "subProcess": true,
+        "python": "${command:python.interpreterPath}",
+
+        // useful for fastapi or flask
+        // "autoReload": {},
+
+        "cwd": "${workspaceFolder}",
+        "env": {},
+        "envFile": "${workspaceFolder}/.env",
+
+        // The GUI event loop that's going to run. Possible values: "matplotlib", "wx", "qt", "none", or a custom function that'll be imported and run.
+        "guiEventLoop": "matplotlib",
+        "logToFile": false,
+        // "postDebugTask": ,
+        // "preLaunchTask": ,
+
+        // remote debugging
+        // "pathMappings": [],
+
+        "showReturnValue": true,
+        "sudo": false,
+
+        "consoleName": "debugpy",
+        "presentation": {
+          "hidden": false,
+          "group": "",
+          "order": 1
+        }
+      },
+      // py: test
+      {
+        "name": "py: test",
+        "type": "debugpy",
+        "request": "launch",
+        "purpose": ["debug-test"],
+        "justMyCode": false,
+        "stopOnEntry": true,
+
+        "console": "internalConsole",
+        "internalConsoleOptions": "openOnSessionStart",
+
+        "subProcess": true,
+        "python": "${command:python.interpreterPath}",
+
+        // useful for fastapi or flask
+        // "autoReload": {},
+
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTEST_ADDOPTS": "--no-cov"
+        },
+        "envFile": "${workspaceFolder}/.env",
+
+        // The GUI event loop that's going to run. Possible values: "matplotlib", "wx", "qt", "none", or a custom function that'll be imported and run.
+        "guiEventLoop": "matplotlib",
+        "logToFile": false,
+        // "postDebugTask": ,
+        // "preLaunchTask": ,
+
+        // remote debugging
+        // "pathMappings": [],
+
+        "showReturnValue": true,
+        "sudo": false,
+
+        "consoleName": "debugpy",
+        "presentation": {
+          "hidden": false,
+          "group": "",
+          "order": 1
+        }
+      },
+      // node
       {
         "name": "node",
         "type": "node",
         "request": "launch",
         "console": "internalConsole",
+        "internalConsoleOptions": "openOnSessionStart",
         "program": "${file}"
       },
       {
@@ -23,16 +146,25 @@
         "type": "dockerfile",
         "request": "launch",
         "dockerfile": "Dockerfile",
+        "internalConsoleOptions": "openOnSessionStart",
         "contextPath": "${workspaceFolder}",
-        "stopOnEntry": false,
+        "stopOnEntry": false
       },
       {
         "name": "vscode extension: Launch Extension",
+        "type": "extensionHost",
         "args": ["--extensionDevelopmentPath=${workspaceFolder}"],
         "outFiles": ["${workspaceFolder}/out/**/*.js"],
         "preLaunchTask": "npm",
         "request": "launch",
-        "type": "extensionHost"
+        "internalConsoleOptions": "openOnFirstSessionStart"
+      }
+    ],
+    "inputs": [
+      {
+        "id": "py-module",
+        "type": "promptString",
+        "description": "which python module?"
       }
     ],
     "compounds": []
