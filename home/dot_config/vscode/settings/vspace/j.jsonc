@@ -38,7 +38,7 @@
       {
         "key": "j",
         "name": "+Goto",
-        "icon": "references",
+        "icon": "go-to-search",
         "type": "bindings",
         "bindings": [
           // d goto definition

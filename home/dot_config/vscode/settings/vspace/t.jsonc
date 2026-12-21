@@ -84,20 +84,6 @@
           ]
         }
       },
-      {
-        "key": "t",
-        "name": "peek test output",
-        "icon": "output",
-        "type": "command",
-        "command": "testing.toggleInlineTestOutput"
-      },
-      {
-        "key": "t",
-        "name": "peek test output",
-        "icon": "output",
-        "type": "command",
-        "command": "testing.toggleTestingPeekHistory"
-      },
       // . run
       {
         "key": ".",

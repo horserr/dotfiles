@@ -216,6 +216,13 @@
       "before": ["#"],
       "commands": ["editor.action.wordHighlight.prev"]
     }, */
+    // gh
+    {
+      // goto reference
+      // override default show hover
+      "before": ["g", "h"],
+      "commands": ["editor.action.goToReferences"]
+    },
     /*     {
       // navigate back
       // override default behavior
