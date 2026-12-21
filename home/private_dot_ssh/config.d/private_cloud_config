@@ -10,4 +10,4 @@ Host autodl
     User root
     HostName region-9.autodl.pro
     Port 48194
-    # RemoteForward 7890 127.0.0.1:7890
+    # RemoteForward 9999 127.0.0.1:9999

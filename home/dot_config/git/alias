@@ -456,8 +456,8 @@
 	ft = "!f() { git describe --always --contains $1; }; f"
 
 	proxy-on = "!f() { \
-		git config --global http.proxy socks5://127.0.0.1:7890 && \
-		git config --global https.proxy socks5://127.0.0.1:7890 && \
+		git config --global http.proxy socks5://127.0.0.1:9999 && \
+		git config --global https.proxy socks5://127.0.0.1:9999 && \
 		echo 'Git global proxy enabled.'; \
 	}; f"
 	proxy-off = "!f() { \

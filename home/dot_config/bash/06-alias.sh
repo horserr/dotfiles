@@ -48,7 +48,7 @@ fi
 command -v "tldr" &>/dev/null && alias m='tldr'
 
 # --- proxy ------------------------------------------------------------------
-alias setproxy='export http_proxy=http://127.0.0.1:7890 https_proxy=http://127.0.0.1:7890 HTTP_PROXY=http://127.0.0.1:7890 HTTPS_PROXY=http://127.0.0.1:7890 all_proxy=http://127.0.0.1:7890 ALL_PROXY=http://127.0.0.1:7890'
+alias setproxy='export http_proxy=http://127.0.0.1:9999 https_proxy=http://127.0.0.1:9999 HTTP_PROXY=http://127.0.0.1:9999 HTTPS_PROXY=http://127.0.0.1:9999 all_proxy=http://127.0.0.1:9999 ALL_PROXY=http://127.0.0.1:9999'
 alias unsetproxy='unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY all_proxy ALL_PROXY'
 
 # --- listing ----------------------------------------------------------------

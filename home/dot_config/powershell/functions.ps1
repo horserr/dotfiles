@@ -42,8 +42,8 @@ function Get-BitLockerSummary {
 }
 
 function proxy-on {
-  $env:HTTP_PROXY = "http://localhost:7890"
-  $env:HTTPS_PROXY = "http://localhost:7890"
+  $env:HTTP_PROXY = "http://localhost:9999"
+  $env:HTTPS_PROXY = "http://localhost:9999"
 }
 
 function set-title {

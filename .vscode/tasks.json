@@ -194,10 +194,10 @@
   ],
   "options": {
     "env": {
-      // "http_proxy": "http://localhost:7890",
-      // "https_proxy": "http://localhost:7890",
-      // "HTTP_PROXY": "http://localhost:7890",
-      // "HTTPS_PROXY": "http://localhost:7890"
+      // "http_proxy": "http://localhost:9999",
+      // "https_proxy": "http://localhost:9999",
+      // "HTTP_PROXY": "http://localhost:9999",
+      // "HTTPS_PROXY": "http://localhost:9999"
       "GITHUB_ACCESS_TOKEN": "${env:GH_TOKEN}"
     }
   }
