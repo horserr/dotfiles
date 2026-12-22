@@ -218,11 +218,23 @@
     }, */
     // gh
     {
-      // goto reference
+      // peek reference
       // override default show hover
       "before": ["g", "h"],
       "commands": ["editor.action.goToReferences"]
     },
+    // gl
+    {
+      // peek call hierarchy
+      "before": ["g", "l"],
+      "commands": ["editor.showCallHierarchy"]
+    },
+    // // gL
+    // {
+    //   // peek type hierarchy
+    //   "before": ["g", "L"],
+    //   "commands": ["editor.showTypeHierarchy"]
+    // },
     /*     {
       // navigate back
       // override default behavior

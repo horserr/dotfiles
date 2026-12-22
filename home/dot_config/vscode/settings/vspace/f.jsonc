@@ -128,13 +128,29 @@
             "type": "command",
             "command": "outline.focus"
           },
-          // t reveal timeline
+          // l reveal timeline
           {
-            "key": "t",
+            "key": "l",
             "name": "reveal timeline",
             "icon": "timeline-open",
             "type": "command",
             "command": "timeline.focus"
+          },
+          // c reveal call hierarchy
+          {
+            "key": "c",
+            "name": "reveal call hierarchy",
+            "icon": "type-hierarchy",
+            "type": "command",
+            "command": "references-view.showCallHierarchy"
+          },
+          // t reveal type hierarchy
+          {
+            "key": "t",
+            "name": "reveal type hierarchy",
+            "icon": "type-hierarchy",
+            "type": "command",
+            "command": "references-view.showTypeHierarchy"
           },
           // y reveal in yazi
           {

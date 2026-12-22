@@ -1,0 +1,43 @@
+[
+  // {
+  //   "key": "escape",
+  //   "command": "editor.closeCallHierarchy",
+  //   "when": "callHierarchyVisible && !config.editor.stablePeek"
+  // },
+  // {
+  //   "key": "escape",
+  //   "command": "editor.closeTypeHierarchy",
+  //   "when": "typeHierarchyVisible && !config.editor.stablePeek"
+  // },
+  {
+    // without having to open a brand-new call hierarchy from scratch
+    "key": "l",
+    "command": "editor.refocusCallHierarchy",
+    "when": "callHierarchyVisible && callHierarchyDirection && listFocus"
+  },
+  {
+    "key": "l",
+    "command": "editor.refocusTypeHierarchy",
+    "when": "typeHierarchyVisible && typeHierarchyDirection && listFocus"
+  },
+  {
+    "key": "tab",
+    "command": "editor.showIncomingCalls",
+    "when": "callHierarchyVisible && callHierarchyDirection == 'outgoingCalls'"
+  },
+  {
+    "key": "tab",
+    "command": "editor.showOutgoingCalls",
+    "when": "callHierarchyVisible && callHierarchyDirection == 'incomingCalls'"
+  },
+  {
+    "key": "tab",
+    "command": "editor.showSubtypes",
+    "when": "typeHierarchyVisible && typeHierarchyDirection == 'supertypes'"
+  },
+  {
+    "key": "tab",
+    "command": "editor.showSupertypes",
+    "when": "typeHierarchyVisible && typeHierarchyDirection == 'subtypes'"
+  }
+]
