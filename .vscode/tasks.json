@@ -1,4 +1,5 @@
 {
+  // command variables: https://marketplace.visualstudio.com/items?itemName=rioj7.command-variable
   "version": "2.0.0",
   // init options:
   // --prompt

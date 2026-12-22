@@ -1,4 +1,5 @@
 {
+  // command variables: https://marketplace.visualstudio.com/items?itemName=rioj7.command-variable
   // Global debug launch configuration. Should be used as an alternative to 'launch.json' that is shared across workspaces.
   "launch": {
     "configurations": [
@@ -51,7 +52,7 @@
         "name": "py: module",
         "type": "debugpy",
         "request": "launch",
-        "module": "${input:py-module}",
+        "module": "${command:extension.commandvariable.file.relativeFileDotsNoExtension}",
         "args": "${command:pickArgs}",
         "purpose": ["debug-in-terminal"],
         "justMyCode": true,
@@ -160,13 +161,7 @@
         "internalConsoleOptions": "openOnFirstSessionStart"
       }
     ],
-    "inputs": [
-      {
-        "id": "py-module",
-        "type": "promptString",
-        "description": "which python module?"
-      }
-    ],
+    "inputs": [],
     "compounds": []
   }
 }
