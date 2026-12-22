@@ -119,6 +119,11 @@ if command -v "docker" &>/dev/null; then
 	alias dockerp='docker run --rm -it --privileged -v /:/host'
 fi
 
+if command -v "tssh" &>/dev/null; then
+	alias tscp='scp -S tssh'
+	alias tsftp='sftp -S tssh'
+fi
+
 if command -v "btop" &>/dev/null; then
 	alias top='btop'
 fi

@@ -1,4 +1,5 @@
 # ssh config: https://man7.org/linux/man-pages/man5/ssh_config.5.html
+# tssh config: https://trzsz.github.io/cn/tssh
 
 # -G configuration dump
 # USE `ssh -G <host>` to display parsed configuration
@@ -44,6 +45,24 @@ Match all
 
     ServerAliveInterval 60
     ServerAliveCountMax 3
+
+    # Why ServerAliveAlways yes matters: By default in standard OpenSSH, ServerAliveInterval only sends heartbeat packets when the connection is idle (i.e., no data has been received from the server). Setting ServerAliveAlways yes forces tssh to send a keep-alive packet strictly every 5 seconds even when data is actively flowing. This is typically used to keep NAT/firewall mappings alive or to continuously measure round-trip latency (RTT).
+    #!! ServerAliveAlways yes
+
+    #!! UdpMode yes
+    #!! TsshdPort 61001-61999
+    #!! TsshdPath ~/.pixi/bin/tsshd
+    #!! UdpAliveTimeout 1w3d
+    #!! UdpHeartbeatTimeout 3
+    #!! UdpReconnectTimeout 15
+    #!! UdpReconnectExitKey ^d
+    #!! ShowNotificationOnTop yes
+    #!! ShowFullNotifications yes
+    #!! UdpProxyMode UDP
+    #!! UdpMTU 1400
+    #!! UdpSessionAttach no
+    #!! UdpSessionName xxx
+    #!! UdpCompression zstd
 
     # note: HostName has priority over canonical hostname, so this setting should take effect only when HostName is missing
     CanonicalizeHostname yes
@@ -111,8 +130,18 @@ Match tagged WORK*,CLOUD*
     Compression yes
     ForwardAgent yes
 
+Match tagged WORK*
+    #!! GroupLabels WORK
+
+Match tagged CLOUD*
+    #!! GroupLabels CLOUD
+
 Match tagged *debugpy*
     LocalForward 5678 127.0.0.1:5678
+
+Match tagged *clip*
+    # need install `xclip` or `xsel`
+    #!! EnableOSC52 yes
 
 Match final
     # try (optionally from ssh agent) keys, specified in this configuration file, without the whole set of keys (stored in ssh agent).
@@ -131,3 +160,6 @@ Match final
 
     # tssh enable drag file
     #!! EnableDragFile yes
+
+    EscapeChar ~
+    #!! ConsoleEscapeTime 1
