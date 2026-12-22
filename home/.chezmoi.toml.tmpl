@@ -24,6 +24,15 @@
 {{- $isWSL := and $isLinux (contains "microsoft-standard-WSL" .chezmoi.kernel.osrelease) -}}
 
 {{- $isDocker := or (ne (stat "/.dockerenv") nil) (ne (stat "/.dockerinit") nil) -}}
+{{- $dockerHasNvidia := false -}}
+{{- $dockerIsHostNet := false -}}
+{{- $dockerIsHostIPC := false -}}
+{{- if $isDocker -}}
+    {{- $dockerHasNvidia = or (ne (stat "/dev/nvidia0") nil) (ne (stat "/dev/nvidiactl") nil) -}}
+    {{- $dockerIsHostNet = ne (stat "/sys/class/net/docker0") nil -}}
+    {{- $shmSize := output "df" "-m" "--output=size" "/dev/shm" | trim | splitList "\n" | last | trim | atoi -}}
+    {{- $dockerIsHostIPC = gt $shmSize 64 -}}
+{{- end -}}
 
 {{- $isSSH := or (ne (env "SSH_CLIENT") "") (ne (env "SSH_TTY") "") (ne (env "SSH_CONNECTION") "") -}}
 {{- $isMOSH := ne (env "MOSH_SSH_CONNECTION") "" -}}
@@ -207,7 +216,14 @@ useBuiltinGit = "auto"
     isWSL = {{ $isWSL }}
     isLinux = {{ $isLinux }}
     isWindows = {{ $isWindows }}
+
     isDocker = {{ $isDocker }}
+    {{ if $isDocker }}
+        docker.hasNvidia = {{ $dockerHasNvidia }}
+        docker.IsHostNet = {{ $dockerIsHostNet }}
+        docker.IsHostIPC = {{ $dockerIsHostIPC }}
+    {{ end }}
+
     isEphemeral = {{ $isEphemeral }}
     isRemote = {{ $isRemote }}
 
