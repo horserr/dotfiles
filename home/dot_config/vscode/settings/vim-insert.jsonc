@@ -23,13 +23,185 @@
       "after": ["<C-g>", "u", "<C-w>"],
       "before": ["<C-w>"]
     },
+    // {
+    //   "before": [","],
+    //   "commands": [
+    //     "whichkey.show",
+    //     { "command": "whichkey.triggerKey", "args": "i" },
+    //     { "command": "whichkey.triggerKey", "args": "," }
+    //   ]
+    // }
+
+    // , +Type shortcut (leader-like prefix)
+
+    // trigger suggestion
     {
-      "before": [","],
+      "before": [",", " "],
+      "commands": [{ "command": "editor.action.triggerSuggest" }]
+    },
+
+    // < insert clipboard
+    {
+      "before": [",", "<"],
+      "commands": [{ "command": "editor.action.clipboardPasteAction" }]
+    },
+
+    // . insert comma
+    {
+      "before": [",", "."],
+      "after": [","]
+    },
+
+    // / insert snippet
+    {
+      "before": [",", "/"],
+      "commands": [{ "command": "editor.action.insertSnippet" }]
+    },
+
+    // f parentheses
+    {
+      "before": [",", "f"],
       "commands": [
-        "whichkey.show",
-        { "command": "whichkey.triggerKey", "args": "i" },
-        { "command": "whichkey.triggerKey", "args": "," }
+        {
+          "command": "editor.action.insertSnippet",
+          "args": { "snippet": "($0)" }
+        }
       ]
+    },
+
+    // v brace
+    {
+      "before": [",", "v"],
+      "commands": [
+        {
+          "command": "editor.action.insertSnippet",
+          "args": { "snippet": "{$0}" }
+        }
+      ]
+    },
+
+    // b bracket
+    {
+      "before": [",", "b"],
+      "commands": [
+        {
+          "command": "editor.action.insertSnippet",
+          "args": { "snippet": "[$0]" }
+        }
+      ]
+    },
+
+    // a plus
+    {
+      "before": [",", "a"],
+      "after": ["+"]
+    },
+
+    // s minus
+    {
+      "before": [",", "s"],
+      "after": ["-"]
+    },
+
+    // e equal
+    {
+      "before": [",", "e"],
+      "after": ["="]
+    },
+
+    // d underscore
+    {
+      "before": [",", "d"],
+      "after": ["_"]
+    },
+
+    // t tilde
+    {
+      "before": [",", "t"],
+      "after": ["~"]
+    },
+
+    // g pipe
+    {
+      "before": [",", "g"],
+      "after": ["|"]
+    },
+
+    // r backslash
+    {
+      "before": [",", "r"],
+      "after": ["\\"]
+    },
+
+    // w backtick
+    {
+      "before": [",", "w"],
+      "after": ["`"]
+    },
+
+    // ,, suggest (nested prefix)
+    // space parameter hint
+    {
+      "before": [",", ",", " "],
+      "commands": [{ "command": "editor.action.triggerParameterHints" }]
+    },
+
+    // ,, b sequential brackets
+    {
+      "before": [",", ",", "b"],
+      "commands": [
+        {
+          "command": "editor.action.insertSnippet",
+          "args": { "snippet": "[$1][$2]$0" }
+        }
+      ]
+    },
+
+    // ,, s sequential minus
+    {
+      "before": [",", ",", "s"],
+      "after": ["-", "-"]
+    },
+
+    // ,, g sequential pipe (OR)
+    {
+      "before": [",", ",", "g"],
+      "after": ["|", "|"]
+    },
+
+    // ,, a sequential and (AND)
+    {
+      "before": [",", ",", "a"],
+      "after": ["&", "&"]
+    },
+
+    // ,, d sequential underscores
+    {
+      "before": [",", ",", "d"],
+      "after": ["_", "_"]
+    },
+
+    // // ,, e equal marks (conditional on language)
+    // {
+    //   "before": [",", ",", "e"],
+    //   "after": ["=", "=", "="],
+    //   "when": "editorLangId == javascript || editorLangId == javascriptreact || editorLangId == typescript || editorLangId == typescriptreact"
+    // },
+    {
+      "before": [",", ",", "e"],
+      "after": ["=", "="]
+    },
+
+    // // ,, n not equal marks (conditional on language)
+    // {
+    //   "before": [",", ",", "n"],
+    //   "after": ["!", "=", "="],
+    //   "when": "editorLangId == javascript || editorLangId == javascriptreact || editorLangId == typescript || editorLangId == typescriptreact"
+
+    // },
+    {
+      "before": [",", ",", "n"],
+      "after": ["!", "="]
     }
   ]
 }
