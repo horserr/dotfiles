@@ -330,19 +330,57 @@
         "type": "command",
         "command": "workbench.action.populateFileFromSnippet"
       },
+      // j insert line below
       {
         "key": "j",
         "name": "Insert line below",
         "icon": "arrow-down",
-        "type": "command",
-        "command": "editor.action.insertLineAfter"
+        "type": "transient",
+        "command": "editor.action.insertLineAfter",
+        "bindings": [
+          // j insert line below
+          {
+            "key": "j",
+            "name": "Insert line below",
+            "icon": "arrow-down",
+            "type": "command",
+            "command": "editor.action.insertLineAfter"
+          },
+          // k insert line above
+          {
+            "key": "k",
+            "name": "Insert line above",
+            "icon": "arrow-up",
+            "type": "command",
+            "command": "editor.action.insertLineBefore"
+          }
+        ]
       },
+      // k insert line above
       {
         "key": "k",
-        "name": "Insert line above",
+        "name": "Insert line below",
         "icon": "arrow-up",
-        "type": "command",
-        "command": "editor.action.insertLineBefore"
+        "type": "transient",
+        "command": "editor.action.insertLineBefore",
+        "bindings": [
+          // j insert line below
+          {
+            "key": "j",
+            "name": "Insert line below",
+            "icon": "arrow-down",
+            "type": "command",
+            "command": "editor.action.insertLineAfter"
+          },
+          // k insert line above
+          {
+            "key": "k",
+            "name": "Insert line above",
+            "icon": "arrow-up",
+            "type": "command",
+            "command": "editor.action.insertLineBefore"
+          }
+        ]
       }
     ]
   }

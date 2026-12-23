@@ -269,6 +269,17 @@
       "before": ["g", "I"],
       "commands": ["workbench.action.navigateToLastEditLocation"]
     },
+    // q
+    {
+      // temporarily disable q
+      "before": ["q"],
+      "commands": ["noop"]
+    },
+    // Q
+    {
+      "before": ["Q"],
+      "after": ["q"]
+    },
     // replaced with ../keybindings/a-vim-n.jsonc
     // // ghh
     // {

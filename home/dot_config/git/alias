@@ -365,6 +365,12 @@
 	shallow-since = fetch --shallow-since
 	unshallow = fetch --unshallow
 
+	# count how many commits
+	# e.g. count main
+	# e.g. count @
+	# e.g. count main..feature-branch: how many commits are in one ref that are not in another
+	count = rev-list --count
+
 	conf = config --global --edit
 	# config local
 	confl = config --local --edit

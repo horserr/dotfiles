@@ -23,6 +23,8 @@
   "autoCompactEnabled": true,
   "idleCompaction": true,
 
+  "autoConnectIde": true,
+
   "alwaysThinkingEnabled": true,
 
   "feedbackSurveyRate": 0,
@@ -130,6 +132,7 @@
     "research@dotfiles": true,
     "docker-usage@dotfiles": true,
     "skill-creator@claude-plugins-official": true,
+    "academic-research-skills@academic-research": true,
     // "github@claude-plugins-official": true,
   },
   "skillOverrides": {
@@ -158,6 +161,12 @@
       "source": {
         "source": "github",
         "repo": "blader/humanizer"
+      }
+    },
+    "academic-research": {
+      "source": {
+        "source": "github",
+        "repo": "Imbad0202/academic-research-skills"
       }
     },
     "dotfiles": {
