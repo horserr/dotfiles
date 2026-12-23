@@ -64,9 +64,9 @@
         "icon": "run",
         "type": "bindings",
         "bindings": [
-          // r run file
+          // f run file
           {
-            "key": "r",
+            "key": "f",
             "name": "run/execute file in terminal",
             "icon": "file",
             "type": "command",
@@ -81,13 +81,20 @@
             "type": "command",
             "command": "uv.runTool"
           },
-          // x execute selection
+          // r execute selection in repl
           {
-            "key": "x",
+            "key": "r",
             "name": "Send line/selection to REPL",
             "icon": "selection",
             "type": "command",
-            // python.execSelectionInDjangoShell
+            "command": "python.execInREPL"
+          },
+          // , execute selection terminal
+          {
+            "key": ",",
+            "name": "Send line/selection to terminal",
+            "icon": "selection",
+            "type": "command",
             "command": "python.execSelectionInTerminal"
           }
         ]

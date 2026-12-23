@@ -21,7 +21,10 @@
   },
   // WORKSPACE
   "files.readonlyExclude": {},
-  "files.readonlyInclude": {},
+  "files.readonlyInclude": {
+    ".venv/**": true,
+    "/opt/**": true
+  },
   // WORKSPACE Configure extra paths to watch for changes inside the workspace. By default, all workspace folders will be watched recursively, except for folders that are symbolic links. You can explicitly add absolute or relative paths to support watching folders that are symbolic links. Relative paths will be resolved to an absolute path using the currently opened workspace.
   "files.watcherInclude": [],
 
@@ -59,5 +62,5 @@
   "files.trimFinalNewlines": true,
   // formatting
   "files.trimTrailingWhitespace": true,
-  "files.trimTrailingWhitespaceInRegexAndStrings": true,
+  "files.trimTrailingWhitespaceInRegexAndStrings": true
 }

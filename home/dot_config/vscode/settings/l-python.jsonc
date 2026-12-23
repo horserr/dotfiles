@@ -4,14 +4,14 @@
     "editor.codeActionsOnSave": {
       "source.fixAll.ruff": "explicit",
       "source.organizeImports.ruff": "explicit",
-      "source.fixAll.pyrefly": "always"
+      "source.fixAll.pyrefly": "explicit"
     },
     "editor.inlayHints.enabled": "offUnlessPressed",
     "editor.defaultFormatter": "charliermarsh.ruff",
     "editor.foldingStrategy": "indentation",
     "editor.formatOnSave": true,
     "editor.indentSize": "tabSize",
-    "editor.insertSpaces": false, // use tab rather than space
+    "editor.insertSpaces": true, // use space
     "editor.tabSize": 4,
     "editor.wordWrap": "bounded",
     "editor.stickyScroll.enabled": true

@@ -1,7 +1,392 @@
 {
+  /********************************
+   * 1. SCRIPT AND PATH UTILITIES *
+   ********************************/
   "script dir": {
-    "prefix": "scriptdir",
-    "body": ["SCRIPT_DIR = Path(__file__).parent"],
-    "description": "get the current script dir"
+    "prefix": "py: scriptdir",
+    "body": [
+      "from pathlib import Path",
+      "",
+      "SCRIPT_DIR = Path(__file__).resolve().parent"
+    ],
+    "description": "Get the current script directory"
+  },
+  "project root": {
+    "prefix": "py: projectroot",
+    "body": [
+      "from pathlib import Path",
+      "",
+      "PROJECT_ROOT = Path(__file__).resolve().parent.parent"
+    ],
+    "description": "Get the project root directory"
+  },
+  "path join": {
+    "prefix": "py: path",
+    "body": [
+      "${1:path} = Path(${2:base_dir}) / ${3:'filename'}"
+    ],
+    "description": "Join paths using pathlib"
+  },
+  "ensure directory": {
+    "prefix": "py: mkdir",
+    "body": [
+      "${1:path}.mkdir(parents=True, exist_ok=True)"
+    ],
+    "description": "Create directory if it doesn't exist"
+  },
+  "file exists": {
+    "prefix": "py: exists",
+    "body": [
+      "if ${1:path}.exists():",
+      "\t${2:pass}"
+    ],
+    "description": "Check whether a path exists"
+  },
+  "script main": {
+    "prefix": "py: main",
+    "body": [
+      "def main():",
+      "\t${1:pass}",
+      "",
+      "",
+      "if __name__ == '__main__':",
+      "\tmain()"
+    ],
+    "description": "Python main entry point"
+  },
+  /****************************
+   * 2. FUNCTIONS AND CLASSES *
+   ****************************/
+  "function": {
+    "prefix": "py: def",
+    "body": [
+      "def ${1:function_name}(${2:args}) -> ${3:None}:",
+      "\t\"\"\"${4:Function description}.\"\"\"",
+      "\t${5:pass}"
+    ],
+    "description": "Create a documented function"
+  },
+  "class": {
+    "prefix": "py: class",
+    "body": [
+      "class ${1:ClassName}:",
+      "\t\"\"\"${2:Class description}.\"\"\"",
+      "",
+      "\tdef __init__(self, ${3:args}):",
+      "\t\t${4:pass}"
+    ],
+    "description": "Create a Python class"
+  },
+  "dataclass": {
+    "prefix": "py: dataclass",
+    "body": [
+      "from dataclasses import dataclass",
+      "",
+      "@dataclass",
+      "class ${1:ClassName}:",
+      "\t${2:name}: ${3:str}",
+      "\t${4:value}: ${5:int} = ${6:0}"
+    ],
+    "description": "Create a dataclass"
+  },
+  "property": {
+    "prefix": "py: property",
+    "body": [
+      "@property",
+      "def ${1:name}(self) -> ${2:str}:",
+      "\treturn self._${1:name}"
+    ],
+    "description": "Create a property getter"
+  },
+  "lambda": {
+    "prefix": "py: lambda",
+    "body": [
+      "lambda ${1:x}: ${2:x}"
+    ],
+    "description": "Create a lambda function"
+  },
+  /***********************************
+   * 3. ERROR HANDLING AND DEBUGGING *
+   ***********************************/
+  "try except": {
+    "prefix": "py: try",
+    "body": [
+      "try:",
+      "\t${1:pass}",
+      "except ${2:Exception} as e:",
+      "\t${3:print(f'Error: {e}')}"
+    ],
+    "description": "Try-except block"
+  },
+  "try except finally": {
+    "prefix": "py: tryf",
+    "body": [
+      "try:",
+      "\t${1:pass}",
+      "except Exception as e:",
+      "\tprint(f'Error: {e}')",
+      "\t${2:raise}",
+      "finally:",
+      "\t${3:pass}"
+    ],
+    "description": "Try-except-finally block"
+  },
+  "debug print": {
+    "prefix": "py: print debug",
+    "body": [
+      "print(f'${1:variable_name} = {${1:variable_name}!r}')"
+    ],
+    "description": "Print variable name and representation"
+  },
+  "pdb breakpoint": {
+    "prefix": "py: breakpoint",
+    "body": [
+      "breakpoint()"
+    ],
+    "description": "Set interactive debugger breakpoint"
+  },
+  "logging": {
+    "prefix": "py: logging",
+    "body": [
+      "import logging",
+      "",
+      "logging.basicConfig(",
+      "\tlevel=logging.INFO,",
+      "\tformat='%(asctime)s | %(levelname)s | %(message)s'",
+      ")",
+      "",
+      "logger = logging.getLogger(__name__)"
+    ],
+    "description": "Configure Python logging"
+  },
+  /*******************************
+   * 4. LOOPS AND COMPREHENSIONS *
+   *******************************/
+  "for loop": {
+    "prefix": "py: for",
+    "body": [
+      "for ${1:item} in ${2:items}:",
+      "\t${3:pass}"
+    ],
+    "description": "For loop"
+  },
+  "enumerate": {
+    "prefix": "py: enumerate",
+    "body": [
+      "for ${1:index}, ${2:item} in enumerate(${3:items}):",
+      "\t${4:pass}"
+    ],
+    "description": "Loop with index"
+  },
+  "zip": {
+    "prefix": "py: zip",
+    "body": [
+      "for ${1:a}, ${2:b} in zip(${3:list_a}, ${4:list_b}):",
+      "\t${5:pass}"
+    ],
+    "description": "Iterate over multiple iterables"
+  },
+  "list comprehension": {
+    "prefix": "py: listcomp",
+    "body": [
+      "${1:result} = [${2:expression} for ${3:item} in ${4:items}]"
+    ],
+    "description": "List comprehension"
+  },
+  "dict comprehension": {
+    "prefix": "py: dictcomp",
+    "body": [
+      "${1:result} = {${2:key}: ${3:value} for ${4:key}, ${5:value} in ${6:items}}"
+    ],
+    "description": "Dictionary comprehension"
+  },
+  "filter comprehension": {
+    "prefix": "py: filtercomp",
+    "body": [
+      "${1:result} = [${2:item} for ${2:item} in ${3:items} if ${4:condition}]"
+    ],
+    "description": "List comprehension with condition"
+  },
+  /****************************************
+   * 5. FILE OPERATIONS AND DATA HANDLING *
+   ****************************************/
+  "read text": {
+    "prefix": "py: readtext",
+    "body": [
+      "with open(${1:file_path}, 'r', encoding='utf-8') as f:",
+      "\t${2:content} = f.read()"
+    ],
+    "description": "Read text file"
+  },
+  "write text": {
+    "prefix": "py: writetext",
+    "body": [
+      "with open(${1:file_path}, 'w', encoding='utf-8') as f:",
+      "\tf.write(${2:content})"
+    ],
+    "description": "Write text file"
+  },
+  "read json": {
+    "prefix": "py: readjson",
+    "body": [
+      "import json",
+      "",
+      "with open(${1:file_path}, 'r', encoding='utf-8') as f:",
+      "\t${2:data} = json.load(f)"
+    ],
+    "description": "Load JSON file"
+  },
+  "write json": {
+    "prefix": "py: writejson",
+    "body": [
+      "import json",
+      "",
+      "with open(${1:file_path}, 'w', encoding='utf-8') as f:",
+      "\tjson.dump(${2:data}, f, indent=4, ensure_ascii=False)"
+    ],
+    "description": "Save JSON file"
+  },
+  "read csv": {
+    "prefix": "py: readcsv",
+    "body": [
+      "import csv",
+      "",
+      "with open(${1:file_path}, 'r', newline='', encoding='utf-8') as f:",
+      "\treader = csv.DictReader(f)",
+      "\t${2:rows} = list(reader)"
+    ],
+    "description": "Read CSV as dictionaries"
+  },
+  /******************************
+   * 6. COMMON PYTHON UTILITIES *
+   ******************************/
+  "timer": {
+    "prefix": "py: timer",
+    "body": [
+      "from time import perf_counter",
+      "",
+      "start = perf_counter()",
+      "${1:pass}",
+      "print(f'Elapsed: {perf_counter() - start:.4f}s')"
+    ],
+    "description": "Measure execution time"
+  },
+  "time sleep": {
+    "prefix": "py: sleep",
+    "body": [
+      "from time import sleep",
+      "",
+      "sleep(${1:1})"
+    ],
+    "description": "Pause execution"
+  },
+  "random choice": {
+    "prefix": "py: random",
+    "body": [
+      "import random",
+      "",
+      "${1:result} = random.choice(${2:items})"
+    ],
+    "description": "Select a random item"
+  },
+  "uuid": {
+    "prefix": "py: uuid",
+    "body": [
+      "from uuid import uuid4",
+      "",
+      "${1:uid} = str(uuid4())"
+    ],
+    "description": "Generate a unique UUID"
+  },
+  "type check": {
+    "prefix": "py: isinstance",
+    "body": [
+      "if isinstance(${1:value}, ${2:str}):",
+      "\t${3:pass}"
+    ],
+    "description": "Check object type"
+  },
+  "safe dictionary get": {
+    "prefix": "py: dictget",
+    "body": [
+      "${1:value} = ${2:data}.get('${3:key}', ${4:None})"
+    ],
+    "description": "Get dictionary value with default"
+  },
+  /*******************
+   * 7. ASYNC PYTHON *
+   *******************/
+  "async function": {
+    "prefix": "py: async",
+    "body": [
+      "async def ${1:function_name}(${2:args}):",
+      "\t${3:pass}"
+    ],
+    "description": "Define an async function"
+  },
+  "async main": {
+    "prefix": "py: asyncmain",
+    "body": [
+      "import asyncio",
+      "",
+      "async def main():",
+      "\t${1:pass}",
+      "",
+      "",
+      "if __name__ == '__main__':",
+      "\tasyncio.run(main())"
+    ],
+    "description": "Async Python entry point"
+  },
+  "async gather": {
+    "prefix": "py: gather",
+    "body": [
+      "${1:results} = await asyncio.gather(",
+      "\t${2:task1},",
+      "\t${3:task2},",
+      ")"
+    ],
+    "description": "Run multiple async tasks concurrently"
+  },
+  /**************************
+   * 8. TESTING WITH PYTEST *
+   **************************/
+  "pytest function": {
+    "prefix": "py: test",
+    "body": [
+      "def test_${1:function_name}():",
+      "\t${2:result} = ${3:function_call}",
+      "\tassert ${2:result} == ${4:expected}"
+    ],
+    "description": "Create a pytest test",
+    "include": "**/test_*.py"
+  },
+  "pytest fixture": {
+    "prefix": "py: fixture",
+    "body": [
+      "import pytest",
+      "",
+      "@pytest.fixture",
+      "def ${1:sample_data}():",
+      "\treturn ${2:value}"
+    ],
+    "description": "Create a pytest fixture",
+    "include": "**/test_*.py"
+  },
+  "pytest parametrize": {
+    "prefix": "py: parametrize",
+    "body": [
+      "@pytest.mark.parametrize(",
+      "\t'${1:input_value}, ${2:expected}',",
+      "\t[",
+      "\t\t(${3:input1}, ${4:output1}),",
+      "\t\t(${5:input2}, ${6:output2}),",
+      "\t]",
+      ")",
+      "def test_${7:function_name}(${1:input_value}, ${2:expected}):",
+      "\tassert ${8:function_call} == ${2:expected}"
+    ],
+    "description": "Parameterized pytest test",
+    "include": "**/test_*.py"
   }
 }

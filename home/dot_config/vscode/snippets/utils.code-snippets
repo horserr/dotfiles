@@ -2,7 +2,8 @@
   "Generate UUID": {
     "prefix": "uuid",
     "body": "$UUID",
-    "description": "Insert UUID"
+    "description": "Insert UUID",
+    "scope": "jsonc,json"
   },
   "Clean Selected Text": {
     "prefix": "clean",

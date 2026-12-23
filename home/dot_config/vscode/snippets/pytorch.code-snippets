@@ -41,9 +41,9 @@
     "description": "Common pytorch imports",
     "body": [
       "import torch",
-      "import torch.nn as nn",
       "import torch.nn.functional as F",
-      "import torch.optim as optim"
+      "import torch.optim as optim",
+      "from torch import nn",
     ]
   },
   "Optimizer": {
@@ -86,12 +86,17 @@
     "body": [
       "class ${1:MyModule}(nn.Module):",
       "\t\"\"\"Some Information about ${1:MyModule}\"\"\"",
+      "",
+      "\tfrom typing import TYPE_CHECKING",
       "\tdef __init__(self):",
       "\t\tsuper(${1:MyModule}, self).__init__()",
       "",
       "\tdef forward(self, x):",
       "",
-      "\t\treturn x"
+      "\t\treturn x",
+      "",
+      "\tif TYPE_CHECKING:",
+      "\t\tdef __call__(self, x) -> torch.Tensor: ...",
     ]
   },
   "Container": {
