@@ -1,0 +1,129 @@
+{
+  // Specifies whether Peacock should affect the activity bar.
+  "peacock.affectActivityBar": true,
+
+  // Specifies whether Peacock should affect the status bar while debugging.
+  "peacock.affectDebuggingStatusBar": false,
+
+  // Specifies whether Peacock should affect the editorGroup border.
+  "peacock.affectEditorGroupBorder": false,
+
+  // Specifies whether Peacock should affect the panel border.
+  "peacock.affectPanelBorder": false,
+
+  // Specifies whether Peacock should affect the sash border.
+  "peacock.affectSashHover": true,
+
+  // Specifies whether Peacock should affect the sideBar border.
+  "peacock.affectSideBarBorder": false,
+
+  // Specifies whether Peacock should affect the status or title borders.
+  "peacock.affectStatusAndTitleBorders": false,
+
+  // Specifies whether Peacock should affect the status bar.
+  "peacock.affectStatusBar": true,
+
+  // Specifies whether Peacock should affect the active tab's background color.
+  "peacock.affectTabActiveBackground": false,
+
+  // Specifies whether Peacock should affect the active tab's border.
+  "peacock.affectTabActiveBorder": false,
+
+  // Specifies whether Peacock should affect the title bar.
+  "peacock.affectTitleBar": true,
+
+  // Specifies whether Peacock should affect the window border (window.activeBorder and window.inactiveBorder). Available on Windows in VS Code 1.104+.
+  "peacock.affectWindowBorder": false,
+
+  // The Peacock color that will be applied to workspaces. This should only be set at the workspace level.
+  "peacock.color": "",
+
+  // Specifies the amount to darken or lighten the color, in percentage
+  "peacock.darkenLightenPercentage": 5,
+
+  // Specifies the override value for the dark foreground color
+  "peacock.darkForegroundColor": "#15202b",
+
+  // Adjusts the colorization of affected elements to provide visual contrast
+  "peacock.elementAdjustments": {
+    "activityBar": "lighten",
+    "statusBar": "none",
+    "titleBar": "none"
+  },
+
+  // An array of VS Code color customization keys (e.g. 'statusBar.background') that Peacock should never modify or delete. This protects your own workspace color settings, even when Peacock applies a color or resets/cleans up.
+  "peacock.excludedSettings": [],
+
+  // Your favorite colors
+  "peacock.favoriteColors": [
+    {
+      "name": "Angular Red",
+      "value": "#dd0531"
+    },
+    {
+      "name": "Azure Blue",
+      "value": "#007fff"
+    },
+    {
+      "name": "JavaScript Yellow",
+      "value": "#f9e64f"
+    },
+    {
+      "name": "Mandalorian Blue",
+      "value": "#1857a4"
+    },
+    {
+      "name": "Node Green",
+      "value": "#215732"
+    },
+    {
+      "name": "React Blue",
+      "value": "#61dafb"
+    },
+    {
+      "name": "Something Different",
+      "value": "#832561"
+    },
+    {
+      "name": "Svelte Orange",
+      "value": "#ff3d00"
+    },
+    {
+      "name": "Vue Green",
+      "value": "#42b883"
+    }
+  ],
+
+  // Recommended to remain false. However, when set to true Peacock will not colorize badges in any of the affected elements in response to background alterations
+  "peacock.keepBadgeColor": false,
+
+  // Recommended to remain false. However, when set to true Peacock will not colorize the foreground of any of the affected elements and will only alter the background
+  "peacock.keepForegroundColor": false,
+
+  // Specifies the override value for the light foreground color
+  "peacock.lightForegroundColor": "#e7e7e7",
+
+  // The Peacock color that will be applied to remote workspaces.
+  "peacock.remoteColor": "",
+
+  // Show the Peacock color in the status bar
+  "peacock.showColorInStatusBar": true,
+
+  // Easter egg! Specifies whether Peacock should hide all red error, warning and info underlines from the editor by making their color the same as the background.
+  "peacock.squigglyBeGone": false,
+
+  // Specifies whether Peacock should choose a random color from the favorites list or a purely random color.
+  "peacock.surpriseMeFromFavoritesOnly": false,
+
+  // When true, and Surprise Me on Startup is using favorites, Peacock cycles through favorites in list order instead of choosing randomly.
+  "peacock.surpriseMeInFavoritesOrder": false,
+
+  // Specifies that Peacock should surprise you at the start of every editing session, only when a color isn't already set.
+  "peacock.surpriseMeOnStartup": false,
+
+  // Peacock color for Live Share Color when acting as a Guest
+  "peacock.vslsJoinColor": "",
+
+  // Peacock color for Live Share Color when acting as a Host
+  "peacock.vslsShareColor": ""
+}
