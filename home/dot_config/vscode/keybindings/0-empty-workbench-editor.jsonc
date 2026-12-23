@@ -44,6 +44,14 @@
         "type": "command",
         "command": "Open dotfiles source repo"
       },
+      // , edit todo
+      {
+        "key": ",",
+        "name": "editor dotfiles todo",
+        "icon": "play-circle",
+        "type": "command",
+        "command": "Open dotfiles TODO"
+      },
       // r recent workspace
       {
         "key": "r",

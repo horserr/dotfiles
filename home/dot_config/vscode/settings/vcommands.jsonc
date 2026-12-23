@@ -50,6 +50,10 @@
       "command": "commands.openFolder",
       "args": "${userHome}/.config/.dotfiles/"
     },
+    "Open dotfiles TODO": {
+      "command": "commands.openFolder",
+      "args": "${userHome}/.config/.dotfiles/TODO.md"
+    },
 
     "Open workspace storage": {
       "command": "commands.revealFileInOS",
