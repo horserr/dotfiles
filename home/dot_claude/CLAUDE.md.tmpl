@@ -6,12 +6,24 @@ current system is Windows, execute commands using powershell
 current system is Linux, use bash to execute commands
 {{ end }}
 
-# Python toolchain
+# Principle1: Local Codebase First (for Avoiding Duplicate Code)
+
+- Before implementing any new feature, utility, or fix, search the existing codebase first (Grep, Glob, or Explore subagent) to find reusable functions, patterns, or modules.
+- Extend or refactor existing abstractions rather than writing duplicate logic from scratch.
+- Only introduce new files or standalone implementations after confirming nothing suitable exists in the repository.
+
+# Principle2: Build on Existing Solutions (for Avoiding Reinventing the Wheel)
+
+- For every new requirement, first check installed dependencies (pyproject.toml, package.json, etc.) and well-established open-source libraries before writing custom logic.
+- Search official documentation or GitHub (via web search or MCP tools) to verify standard patterns and existing packages.
+- Prefer battle-tested libraries over custom implementations unless there is a clear performance or architectural reason not to.
+
+# Python Toolchain
 - envs/deps/projects: `uv` (new work; migrate an existing toolchain only when asked)
 - lint/format: `ruff`; types: `pyrefly`
 - Fix type errors at the root; keep changes inside the task's scope.
 
-# Subagent delegation
+# Subagent Delegation
 
 Use subagents when work can be split into independent pieces that can run
 in parallel, or when a task would require reading many files/sources and I
