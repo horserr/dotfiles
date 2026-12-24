@@ -92,7 +92,7 @@
   //  - process: Ports will be automatically forwarded when discovered by watching for processes that are started and include a port.
   //  - output: Ports will be automatically forwarded when discovered by reading terminal and debug output. Not all processes that use ports will print to the integrated terminal or debug console, so some ports will be missed. Ports forwarded based on output will not be "un-forwarded" until reload or until the port is closed by the user in the Ports view.
   //  - hybrid: Ports will be automatically forwarded when discovered by reading terminal and debug output. Not all processes that use ports will print to the integrated terminal or debug console, so some ports will be missed. Ports will be "un-forwarded" by watching for processes that listen on that port to be terminated.
-  "remote.autoForwardPortsSource": "hybrid",
+  "remote.autoForwardPortsSource": "process",
 
   // SIGNIFICANT autoforward port when clicking http://localhost:... in terminal
   // Controls whether local URLs with a port will be forwarded when opened from the terminal and the debug console.
