@@ -34,11 +34,15 @@
 
   // Stops the WebFetch hostname safety check, which the one-flag switch does not cover
   "skipWebFetchPreflight": true,
+
   "permissions": {
     "defaultMode": {{ ternary "bypassPermissions" "auto" .isEphemeral | quote }},
   },
+
   "skipDangerousModePermissionPrompt": {{ .isEphemeral }},
   // 准确变量名为 CLAUDE_CODE_EVEN_MORE_DANGEROUSLY_SKIP_PERMISSIONS=1）可连带解除对根目录或主目录 rm 命令的二次拦截
+
+  "model": "opus",
 
   "env": {
     // "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
@@ -50,7 +54,11 @@
     link: https://api-docs.deepseek.com/quick_start/agent_integrations/claude_code/#model-mapping-when-using-claude-code-or-claude-desktop-app
     */
 
+    // forces every new session to start on that model
     "ANTHROPIC_MODEL": "opus",
+
+    // sets the starting model for new sessions only if you haven't saved a preference via /model or settings.json
+    "ANTHROPIC_DEFAULT_MODEL": "opus",
 
     // default subagent model is `inherit`, which is same with selected model
     "CLAUDE_CODE_SUBAGENT_MODEL":"sonnet", // perfer sonnet/haiku

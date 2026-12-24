@@ -3,6 +3,10 @@
     // token
     // "ANTHROPIC_AUTH_TOKEN": "unused",
 
+    "ANTHROPIC_MODEL": "opus",
+
+    "CLAUDE_CODE_SUBAGENT_MODEL": "haiku", // perfer sonnet/haiku
+
     // url
     "ANTHROPIC_BASE_URL": "http://127.0.0.1:18765",
 

@@ -1,4 +1,7 @@
 #! /bin/env bash
+
+export LANG=en_US.UTF-8
+
 # Environment variables shared by every interactive shell.
 # PATH is managed separately in path.sh.
 
