@@ -18,6 +18,10 @@ builtin bind 'set keyseq-timeout 50'
 # Equivalent ble.sh completion and editing options.
 bleopt complete_menu_color=on
 bleopt complete_menu_color_match=on
+# Inline suggestions interfere with typing in Git Bash, but remain enabled elsewhere.
+if [[ ${OSTYPE:-} == msys* || ${OSTYPE:-} == cygwin* ]]; then
+  bleopt complete_auto_complete=
+fi
 # Keep completed commands compact while preserving the final input line.
 bleopt prompt_ps1_transient=same-dir:trim
 
