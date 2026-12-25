@@ -61,8 +61,9 @@
     {{- $isPersonal = promptBoolOnce . "isPersonal" "Is this a personal computer or a work station" false -}}
 {{- end -}}
 
-{{- $needProxy := false -}}
-{{- if $interactive -}}
+{{- /* do not need proxy for docker host network */ -}}
+{{- $needProxy := not $dockerIsHostNet -}}
+{{- if and $interactive (not $needProxy) -}}
     {{- if $isWindows -}}
         {{- $needProxy = true -}}
     {{- else -}}
@@ -218,11 +219,9 @@ useBuiltinGit = "auto"
     isWindows = {{ $isWindows }}
 
     isDocker = {{ $isDocker }}
-    {{ if $isDocker }}
-        docker.hasNvidia = {{ $dockerHasNvidia }}
-        docker.IsHostNet = {{ $dockerIsHostNet }}
-        docker.IsHostIPC = {{ $dockerIsHostIPC }}
-    {{ end }}
+    docker.hasNvidia = {{ $dockerHasNvidia }}
+    docker.isHostNet = {{ $dockerIsHostNet }}
+    docker.isHostIPC = {{ $dockerIsHostIPC }}
 
     isEphemeral = {{ $isEphemeral }}
     isRemote = {{ $isRemote }}

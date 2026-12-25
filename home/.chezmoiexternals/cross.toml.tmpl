@@ -52,6 +52,7 @@
 
 {{ end -}}
 
+{{ if not .docker.isHostNet }}
 {{/* ------------------------------------------------------------------
      claude-code-proxy — https://github.com/raine/claude-code-proxy
        claude-code-proxy-windows-amd64.zip / claude-code-proxy-windows-arm64.zip
@@ -69,3 +70,4 @@
   executable = true
   url = {{ gitHubLatestReleaseAssetURL "raine/claude-code-proxy" (printf "claude-code-proxy-%s-%s.%s" .chezmoi.os $arch $extension) | quote }}
   path = {{ printf "claude-code-proxy%s" $suffix | quote }}
+{{ end }}
