@@ -94,7 +94,7 @@
       },
       {
         "name": "tssh work",
-        "commandline": "%USERPROFILE%/scoop/shims/tssh.exe work",
+        "commandline": "%USERPROFILE%/scoop/shims/tssh.exe w",
         "guid": "{bfe2aac7-95ae-4d83-b3a8-551e3ce4d3cf}",
         "icon": "%USERPROFILE%/.config/.dotfiles/assets/icons/cherry.png",
         "tabTitle": "WORK",

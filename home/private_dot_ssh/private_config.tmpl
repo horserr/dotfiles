@@ -1,6 +1,8 @@
 # ssh config: https://man7.org/linux/man-pages/man5/ssh_config.5.html
 # tssh config: https://trzsz.github.io/cn/tssh
 
+# this config file is also read by sftp, rsync, scp
+
 # -G configuration dump
 # USE `ssh -G <host>` to display parsed configuration
 
@@ -27,7 +29,8 @@
 # 第一轮已经得到的配置不会全部丢弃。 第二轮是在已有配置基础上继续处理，而且仍然遵守“每个参数第一次获得的值有效”的规则。
 # 因此，第一轮已经确定的参数，第二轮通常不能被新的 Host 配置覆盖。
 
-# this config file is also read by sftp, rsync, scp
+# note: difference between (match) host, originalhost
+# Match originalhost checks the exact hostname typed on the command line, while Match host checks the resolved target hostname after any earlier HostName or CanonicalizeHostname substitutions have been applied
 
 # tips: https://fmartingr.com/blog/2022/08/12/using-ssh-config-match-to-connect-to-a-host-using-multiple-ip-or-hostnames/
 
@@ -79,9 +82,9 @@ Match all
 
     # note: Native Windows OpenSSH (C:\Windows\System32\OpenSSH\ssh.exe) does not support ControlMaster, because Windows lacks the Unix domain socket file-descriptor passing required by OpenSSH multiplexing
     # solution: Point Docker to Git for Windows' ssh.exe. You can force Docker to use it by putting C:\Program Files\Git\usr\bin ahead of C:\Windows\System32\OpenSSH in your Windows PATH.
-    # ControlMaster auto
-    # ControlPath ~/.ssh/sockets/%r@%h-%p
-    # ControlPersist 10m
+    ControlMaster auto
+    ControlPath ~/.ssh/sockets/%r@%h-%p
+    ControlPersist 5m
 {{ end }}
 
     ###########################
@@ -142,6 +145,10 @@ Match tagged CLOUD*
 Match tagged *debugpy*
     LocalForward 5678 127.0.0.1:5678
 
+Match tagged *clip*
+    # need install `xclip` or `xsel`
+    #!! EnableOSC52 yes
+
 # note: recommend to use `export DOCKER_HOST=ssh://user@hostname` instead
 
 #  `export DOCKER_HOST=ssh://hostname` is acceptable if set in ssh configuration
@@ -152,16 +159,12 @@ Match tagged *debugpy*
 #  If you run sudo docker ps, the CLI runs as root and reads /root/.ssh/config instead of your user's ~/.ssh/config. Ensure your local user has permission to run docker without sudo
 # - Passphrase-protected SSH keys need an active SSH agent
 #  Because Docker runs SSH non-interactively in the background, it cannot prompt you to type a key passphrase; load your key into ssh-agent beforehand (ssh-add).
-Match tagged *docker-tunnel*
+Match originalhost *docker*
     LocalForward localhost:22222 /var/run/docker.sock
     # The direct config equivalent of -N (supported in OpenSSH 8.7 and newer). It opens the connection solely for port forwarding without starting a remote shell
     SessionType none
     # makes SSH immediately exit with an error if local port 22222 is already in use, rather than silently connecting without the tunnel
     ExitOnForwardFailure yes
-
-Match tagged *clip*
-    # need install `xclip` or `xsel`
-    #!! EnableOSC52 yes
 
 Match final
     # try (optionally from ssh agent) keys, specified in this configuration file, without the whole set of keys (stored in ssh agent).

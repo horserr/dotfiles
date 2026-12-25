@@ -158,7 +158,8 @@
         //     "setting": "containers.environment",
         //     "value": [
         //       {
-        //         "DOCKER_HOST": "ssh://${input:docker-hostname}"
+        //         // "DOCKER_HOST": "ssh://${input:docker-hostname}"
+        //         "DOCKER_HOST": "tcp://localhost:22222"
         //       },
         //       {}
         //     ]

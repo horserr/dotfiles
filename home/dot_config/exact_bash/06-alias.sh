@@ -119,6 +119,9 @@ fi
 
 if command -v "docker" &>/dev/null; then
 	alias dockerp='docker run --rm -it --privileged -v /:/host'
+
+	# e.g. dockerc compose up
+	alias dockerc='docker --context'
 fi
 
 if command -v "lazydocker" &>/dev/null; then

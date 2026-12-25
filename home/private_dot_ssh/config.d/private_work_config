@@ -1,18 +1,18 @@
-Host work
+Host w*
     Tag WORK
     User lyz
     HostName user1-system-product-name.tail46c3d6.ts.net
 
     IdentityFile ~/.ssh/work
 
-Host swork
+Host sw*
     Tag WORK
     User lyz
     HostName user-super-server.tail2513de.ts.net
 
     IdentityFile ~/.ssh/work
 
-Host container
+Host c*
     Tag WORK-debugpy
     User ubuntu
     HostName localhost
