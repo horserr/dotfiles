@@ -20,8 +20,17 @@ bleopt complete_menu_color=on
 bleopt complete_menu_color_match=on
 # Keep completed commands compact while preserving the final input line.
 bleopt prompt_ps1_transient=same-dir:trim
-bleopt prompt_ps1_final='$(starship module character)'
-bleopt prompt_rps1_final='$(starship module time)'
+
+# Calling `starship module` here starts a new Windows process for every prompt
+# redraw (~80-100 ms per module). Use a static transient prompt by default; set
+# DOTFILES_DYNAMIC_BLE_PROMPT=1 before Bash starts to retain the old behavior.
+if [[ ${DOTFILES_DYNAMIC_BLE_PROMPT:-0} == 1 ]]; then
+  bleopt prompt_ps1_final='$(starship module character)'
+  bleopt prompt_rps1_final='$(starship module time)'
+else
+  bleopt prompt_ps1_final='❯ '
+  bleopt prompt_rps1_final=''
+fi
 # Former `set bell-style none' from the old inputrc.
 bleopt edit_vbell= edit_abell=0
 

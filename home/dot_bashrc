@@ -11,9 +11,43 @@ esac
 
 BASHROOT=~/.config/bash
 
-# Load fragments in numeric filename order.
+# note: to trigger startup profile mode, use `BASH_PROFILE=1 bash -ic exit` or `BASH_PROFILE=1 bash -lic exit` if you also want to include /etc/profile and ~/.bash_profile in the test
+# or using alias `bash-profile`
+if [[ -n "$BASH_PROFILE" ]]; then
+  _now() {
+    local t=$EPOCHREALTIME
+    BASH_US=$((10#${t%.*} * 1000000 + 10#${t#*.}))
+  }
+
+  _now
+  total_start=$BASH_US
+
+  for _bash_file in "$BASHROOT"/*.sh; do
+    [ -f "$_bash_file" ] || continue
+
+    _now
+    start=$BASH_US
+    source "$_bash_file"
+    rc=$?
+    _now
+    elapsed=$((BASH_US - start))
+
+    printf "%7d.%03d ms  rc=%d  %s\n" \
+      "$((elapsed / 1000))" "$((elapsed % 1000))" "$rc" "${_bash_file##*/}"
+  done
+
+  _now
+  elapsed=$((BASH_US - total_start))
+  printf "%7d.%03d ms  total\n" \
+    "$((elapsed / 1000))" "$((elapsed % 1000))"
+
+  unset -f _now
+  unset total_start start rc elapsed BASH_US _bash_file
+else
+  # Normal fast path: load fragments in numeric filename order
 for _bash_file in "$BASHROOT"/*.sh; do
 	[ -f "$_bash_file" ] || continue
 	source "$_bash_file"
 done
 unset _bash_file
+fi

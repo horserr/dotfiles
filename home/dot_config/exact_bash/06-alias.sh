@@ -3,6 +3,8 @@
 # Functions live in functions.sh; chezmoi helpers in chezmoi.sh.
 # tip: use the `alias` command to print all aliases.
 
+alias bash-profile='BASH_PROFILE=1 bash -ic exit'
+
 # --- shell ------------------------------------------------------------------
 alias which='type -a'
 

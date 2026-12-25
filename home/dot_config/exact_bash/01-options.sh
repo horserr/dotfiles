@@ -36,3 +36,6 @@ shopt -s histverify
 # 多行命令历史记录
 shopt -s cmdhist
 shopt -s lithist
+
+# make less more friendly for non-text input files, see lesspipe(1)
+[ -x /usr/bin/lesspipe ] && eval "$(SHELL=/bin/sh lesspipe)"
