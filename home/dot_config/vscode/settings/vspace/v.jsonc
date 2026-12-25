@@ -20,21 +20,6 @@
             "type": "command",
             "command": "workbench.action.openView"
           },
-          // , refresh view
-          {
-            "key": ",",
-            "name": "refresh container tools view",
-            "icon": "refresh",
-            "type": "commands",
-            "commands": [
-              "vscode-containers.containers.refresh",
-              "vscode-containers.contexts.refresh",
-              "vscode-containers.images.refresh",
-              "vscode-containers.networks.refresh",
-              "vscode-containers.registries.refresh",
-              "vscode-containers.volumes.refresh"
-            ]
-          },
           // r focus remote and container views
           {
             "key": "r",

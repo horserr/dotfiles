@@ -72,7 +72,9 @@
     // "ms-azuretools.vscode-containers": ["workspace"],
     "ms-vscode-remote.remote-ssh-edit": "workspace",
     "wraith13.blitz": "ui",
-    "jackiotyu.browser-bookmark": "ui"
+    "jackiotyu.browser-bookmark": "ui",
+    // "usernamehw.commands": "ui",
+    // "rioj7.command-variable": "ui"
   },
 
   // A map of the remote hostname to the platform for that remote. The hostname may include a star '*' to wildcard match. Valid values: `linux`, `macOS`, `windows`. Note - this setting will soon be required when `remote.SSH.useLocalServer` is disabled, so it is currently being autopopulated for successful connections, but is not currently used.

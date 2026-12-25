@@ -80,6 +80,21 @@
               }
             ]
           },
+          // , refresh view
+          {
+            "key": ",",
+            "name": "refresh container tools views",
+            "icon": "refresh",
+            "type": "commands",
+            "commands": [
+              "vscode-containers.containers.refresh",
+              "vscode-containers.contexts.refresh",
+              "vscode-containers.images.refresh",
+              "vscode-containers.networks.refresh",
+              "vscode-containers.registries.refresh",
+              "vscode-containers.volumes.refresh"
+            ]
+          },
           // c container
           {
             "key": "c",

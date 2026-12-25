@@ -3,11 +3,9 @@
   "dev.containers.defaultExtensions": [
     "charliermarsh.ruff",
     "docker.docker",
-    // "FanaticPythoner.better-todo-tree",
     "MarcinJachmann.vscode-eincolor",
     "meta.pyrefly",
     "nexmoe.monitor-pro"
-    // "astral-sh.ty",
   ],
   "dev.containers.defaultFeatures": {},
   // Controls whether a credential helper should be registered as the `credStore` in the Docker configuration (`~/.docker/config.json`) of dev containers. This will not overwrite an existing `credStore` entry in the configuration file.
@@ -77,7 +75,7 @@
 
   // Which container client to use. If not specified, Docker will be used. Changing requires a restart to take effect.
   // can be podman
-  "containers.containerClient": "com.microsoft.visualstudio.containers.wslc",
+  "containers.containerClient": "com.microsoft.visualstudio.containers.docker",
 
   // Any secondary properties to display for a container (an array). Possible elements include: ContainerId, ContainerName, CreatedTime, FullTag, ImageId, Networks, Ports, Registry, RegistryAndPath, Repository, RepositoryName, RepositoryNameShort, RepositoryNameAndTag, State, Status, and Tag
   "containers.containers.description": [
@@ -213,7 +211,7 @@
   // REALLY SIGNIFICANT
   // Controls whether services in WSL (SSH agent, GPG agent, X display, Wayland display) are forwarded into the container. This setting has no effect on other platforms than Windows.
   // this setting enables using WSL ssh agent inside docker container without explicitly setting up
-  "dev.containers.forwardWSLServices": true,
+  "dev.containers.forwardWSLServices": false,
 
   // Where to write the configuration for the Git credential helper.
   // don't touch user git config

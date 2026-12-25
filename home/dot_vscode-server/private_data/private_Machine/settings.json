@@ -9,5 +9,8 @@
   "keyboard.waylandKeymap": true,
 
   "dev.containers.dockerPath": "docker",
-  "containers.containerClient": ""
+  "containers.containerClient": "",
+
+  // Environment variables that will be applied to all VS Code terminals and to all background processes started by the Container Tools extension. Use for variables like `DOCKER_HOST`, etc.
+  "containers.environment": {}
 }

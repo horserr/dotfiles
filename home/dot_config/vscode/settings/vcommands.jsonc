@@ -51,7 +51,7 @@
       "args": "${userHome}/.config/.dotfiles/"
     },
     "Open dotfiles TODO": {
-      "command": "commands.openFolder",
+      "command": "commands.open",
       "args": "${userHome}/.config/.dotfiles/TODO.md"
     },
 
@@ -135,9 +135,43 @@
           "command": "commands.toggleSetting",
           "args": {
             "setting": "dev.containers.dockerPath",
-            "value": ["docker", "wslc"]
+            "value": ["wslc"]
           }
         },
+        {
+          // set or reset container client
+          "command": "commands.toggleSetting",
+          "args": {
+            "setting": "containers.containerClient",
+            "value": ["com.microsoft.visualstudio.containers.wslc"]
+          }
+        },
+        "vscode-containers.containers.refresh",
+        "vscode-containers.contexts.refresh",
+        "vscode-containers.images.refresh",
+        "vscode-containers.networks.refresh",
+        "vscode-containers.registries.refresh",
+        "vscode-containers.volumes.refresh",
+        // {
+        //   "command": "commands.toggleSetting",
+        //   "args": {
+        //     "setting": "containers.environment",
+        //     "value": [
+        //       {
+        //         "DOCKER_HOST": "ssh://${input:docker-hostname}"
+        //       },
+        //       {}
+        //     ]
+        //   },
+        //   "inputs": [
+        //     {
+        //       "id": "docker-hostname",
+        //       "type": "promptString",
+        //       "description": "hostname in ssh config or user@hostname",
+        //       "default": "work"
+        //     }
+        //   ]
+        // },
         {
           "command": "commands.showNotification",
           "args": "Switched to ${config:dev.containers.dockerPath}",
