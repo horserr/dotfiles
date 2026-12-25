@@ -119,6 +119,10 @@ if command -v "docker" &>/dev/null; then
 	alias dockerp='docker run --rm -it --privileged -v /:/host'
 fi
 
+if command -v "lazydocker" &>/dev/null; then
+	alias lazydocker='DOCKER_HOST=$(docker context inspect --format "{{.Endpoints.docker.Host}}") lazydocker'
+fi
+
 if command -v "tssh" &>/dev/null; then
 	alias tscp='scp -S tssh'
 	alias tsftp='sftp -S tssh'
