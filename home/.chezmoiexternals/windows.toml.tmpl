@@ -7,6 +7,22 @@
     executable = true
     url = {{ gitHubLatestReleaseAssetURL "petoncle/mousemaster" "mousemaster.exe" | quote }}
 
+    {{- if lookPath "docker" }}
+    {{-   $arch := "" }}
+    {{-   if eq .chezmoi.arch "amd64" }}
+    {{-     $arch = "x86_64" }}
+    {{-   else if eq .chezmoi.arch "arm64" }}
+    {{-     $arch = "aarch64" }}
+    {{-   end }}
+
+    {{-   if $arch }}
+    [".docker/cli-plugins/docker-compose.exe"]
+        type = "file"
+        executable = true
+        url = {{ gitHubLatestReleaseAssetURL "docker/compose" (printf "docker-compose-windows-%s.exe" $arch) | quote }}
+    {{-   end }}
+    {{- end }}
+
 [".local/bin/im-select.exe"]
     type = "archive-file"
     executable = true
