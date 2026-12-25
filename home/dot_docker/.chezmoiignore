@@ -1,1 +1,4 @@
-*
+note.md
+{{ if not .isWindows }}
+daemon.json
+{{ end }}

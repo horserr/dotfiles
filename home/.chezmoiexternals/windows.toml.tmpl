@@ -8,19 +8,24 @@
     url = {{ gitHubLatestReleaseAssetURL "petoncle/mousemaster" "mousemaster.exe" | quote }}
 
     {{- if lookPath "docker" }}
-    {{-   $arch := "" }}
-    {{-   if eq .chezmoi.arch "amd64" }}
-    {{-     $arch = "x86_64" }}
-    {{-   else if eq .chezmoi.arch "arm64" }}
-    {{-     $arch = "aarch64" }}
-    {{-   end }}
+        {{-   $arch := "" }}
+        {{-   if eq .chezmoi.arch "amd64" }}
+        {{-     $arch = "x86_64" }}
+        {{-   else if eq .chezmoi.arch "arm64" }}
+        {{-     $arch = "aarch64" }}
+        {{-   end }}
 
-    {{-   if $arch }}
-    [".docker/cli-plugins/docker-compose.exe"]
-        type = "file"
-        executable = true
-        url = {{ gitHubLatestReleaseAssetURL "docker/compose" (printf "docker-compose-windows-%s.exe" $arch) | quote }}
-    {{-   end }}
+        {{-   if $arch }}
+        [".docker/cli-plugins/docker-compose.exe"]
+            type = "file"
+            executable = true
+            url = {{ gitHubLatestReleaseAssetURL "docker/compose" (printf "docker-compose-windows-%s.exe" $arch) | quote }}
+        {{-   end }}
+
+        [".docker/cli-plugins/docker-buildx.exe"]
+            type = "file"
+            executable = true
+            url = {{ gitHubLatestReleaseAssetURL "docker/buildx" (printf "buildx-*windows-%s.exe" .chezmoi.arch) | quote }}
     {{- end }}
 
 [".local/bin/im-select.exe"]
