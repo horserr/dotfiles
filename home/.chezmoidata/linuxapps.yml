@@ -2,14 +2,13 @@
 linuxapps:
   essential:
     - git # preinstalled git is often outdated
-    - rsync
     - starship
     - tldr
     - fzf
     - yazi
     - carapace
     - zoxide
-    - tssh
+    # - tssh # no need to install on the remote
     - git-filter-repo
     - tmux
     - canonical: nodejs
@@ -44,13 +43,12 @@ linuxapps:
     - bat
     - gh
     - gh-dash
-    # terminal cheatsheet
-    - navi
-    # project template
-    - copier
+    - navi # terminal cheatsheet
+    - copier # project template
+    - lizard # source code statistics
     - broot
     - lazydocker
-    - eza
+    - eza # ls alternative
     - btop
     - nvtop
     - pnpm
@@ -90,8 +88,9 @@ linuxapps:
         - huggingface-cli
         - tiny-agents
   server:
-    # cannot install openssh server
+    # note: cannot install openssh server
     - tsshd
+    - rsync
     - canonical: trzsz
       name:
         - trz
@@ -99,9 +98,7 @@ linuxapps:
         - tsz
   shell:
     - shellcheck
-
-    # original name is shfmt, additional prefix is for pixi installation
-    - canonical: go-shfmt
+    - canonical: go-shfmt # original name is shfmt, additional prefix is for pixi installation
       name: shfmt
   build:
     - canonical: cmake
@@ -113,8 +110,7 @@ linuxapps:
   network:
     - canonical: iperf
       name: iperf3
-    # better curl, a tool for testing http
-    - canonical: hurl
+    - canonical: hurl # better curl, a tool for testing http
       name:
         - hurl
         - hurlfmt
@@ -122,8 +118,7 @@ linuxapps:
     # - bandwhich
     - rclone
     - posting
-    # p2p file transfer
-    - croc
+    - croc # p2p file transfer
     - restic
   media:
     - ffmpeg
@@ -146,8 +141,7 @@ linuxapps:
         - montage
         - stream
     - pandoc
-    # terminal recorder
-    - vhs
+    - vhs # terminal recorder
 
 # hacker:
 #   pipx install sherlock-project
