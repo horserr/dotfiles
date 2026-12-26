@@ -4,7 +4,6 @@
     // "ANTHROPIC_AUTH_TOKEN": "unused",
 
     "ANTHROPIC_MODEL": "opus",
-
     "CLAUDE_CODE_SUBAGENT_MODEL": "haiku", // perfer sonnet/haiku
 
     // url
@@ -16,9 +15,6 @@
     "ANTHROPIC_DEFAULT_HAIKU_MODEL": "gpt-6-luna[1m]",
 
     // recommend compact window
-    "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "786432",
-
-    // thinking effort
-    "CLAUDE_EFFORT": "high"
+    "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "786432"
   }
 }

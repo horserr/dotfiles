@@ -51,7 +51,7 @@
       "args": "${userHome}/.config/.dotfiles/"
     },
     "Open dotfiles TODO": {
-      "command": "commands.open",
+      "command": "commands.openFolder",
       "args": "${userHome}/.config/.dotfiles/TODO.md"
     },
 

@@ -43,6 +43,20 @@
   // 准确变量名为 CLAUDE_CODE_EVEN_MORE_DANGEROUSLY_SKIP_PERMISSIONS=1）可连带解除对根目录或主目录 rm 命令的二次拦截
 
   "model": "opus",
+  "modelSettings": {
+    "fable": {
+      "effortLevel": "medium"
+    },
+    "opus": {
+      "effortLevel": "high"
+    },
+    "sonnet": {
+      "effortLevel": "medium"
+    },
+    "haiku": {
+      "effortLevel": "medium"
+    }
+  },
 
   "env": {
     // "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
@@ -60,8 +74,12 @@
     // sets the starting model for new sessions only if you haven't saved a preference via /model or settings.json
     "ANTHROPIC_DEFAULT_MODEL": "opus",
 
+    // "CLAUDE_EFFORT": "high",
+
     // default subagent model is `inherit`, which is same with selected model
     "CLAUDE_CODE_SUBAGENT_MODEL":"sonnet", // perfer sonnet/haiku
+
+    "CLAUDE_CODE_SUBAGENT_EFFORT": "low",
 
     /*******************
      * PRIVACY SETTING *
@@ -103,9 +121,6 @@
 
     // interactive /init command
     "CLAUDE_CODE_NEW_INIT ": "1",
-
-    // deepseek thinking effort
-    "CLAUDE_EFFORT": "high",
 
     // enables an experimental alternate-screen renderer in Claude Code
     "CLAUDE_CODE_NO_FLICKER": "1",

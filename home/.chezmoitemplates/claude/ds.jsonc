@@ -1,4 +1,9 @@
 {
+  "modelSettings": {
+    "sonnet": {
+      "effortLevel": "high"
+    }
+  },
   "env":{
     "ANTHROPIC_MODEL": "sonnet",
 
@@ -12,6 +17,6 @@
     "ANTHROPIC_DEFAULT_FABLE_MODEL": "deepseek-pro[1m]",
     "ANTHROPIC_DEFAULT_OPUS_MODEL": "deepseek-pro[1m]",
     "ANTHROPIC_DEFAULT_SONNET_MODEL": "deepseek-flash[1m]",
-    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "deepseek-flash",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "deepseek-flash"
   }
 }
