@@ -155,6 +155,7 @@
     "research@dotfiles": true,
     "docker-usage@dotfiles": true,
     "skill-creator@claude-plugins-official": true,
+    "ponytail@ponytail": true,
     "academic-research-skills@academic-research": true,
     // "github@claude-plugins-official": true,
   },
@@ -178,6 +179,12 @@
       "source": {
         "source": "github",
         "repo": "VoltAgent/awesome-claude-code-subagents"
+      }
+    },
+    "ponytail": {
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
       }
     },
     "humanizer": {
