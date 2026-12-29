@@ -1,0 +1,3 @@
+{{ if not .token.enable }}
+ds.json
+{{ end }}

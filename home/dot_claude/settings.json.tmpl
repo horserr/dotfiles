@@ -1,2 +1,6 @@
 {{- /* this is the default setting */ -}}
+{{ if .token.enable -}}
 {{ includeTemplate "dot_claude/settings/ds.json.tmpl" . }}
+{{ else -}}
+{{ includeTemplate "dot_claude/settings/codex.json.tmpl" . }}
+{{ end }}
