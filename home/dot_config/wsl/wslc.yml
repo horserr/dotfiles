@@ -7,26 +7,33 @@ session:
   # cpuCount: default
 
   # Memory limit for the session (e.g. 2GB default: half of available memory)
-  # memorySize: default
+  memorySize: 3GB
 
   # Maximum disk image size (e.g. 500GB default: 1TB)
-  # maxStorageSize: default
+  maxStorageSize: 200GB
 
   # Base directory for the default session's storage; the session VHD is created at
   # <storagePath>\wslc\sessions\<session>\storage.vhdx. Must be an absolute path (e.g. D:\data default: %LOCALAPPDATA%). Changing this after a session already exists does not move existing storage, containers, or
   # images; the previous location is left in place and a new empty session is created at the new path.
   # storagePath: default
 
+  # Host address that published ports bind to when you use wslc container run -p without specifying an address. Set to 0.0.0.0 to bind to all host interfaces.
   # Default host address that published ports bind to when 'container run -p' is
   # used without an explicit address (default: 127.0.0.1)
   # defaultBindingAddress: default
 
   # DNS name that resolves to the host loopback address (default: host.wslc.internal).
   # Set to "none" to disable the entry.
-  # hostLoopback: default
+  hostLoopback: host.wslc.internal
 
   # Seconds an idle session VM stays running before it is torn down (default: 30)
   # idleTimeout: default
 
 # Credential storage backend: "wincred" or "file" (default: wincred)
 # credentialStore: wincred
+
+########
+# NOTE #
+########
+# Session settings (session.*) are read when the container session starts. If a session is already running, stop it with wslc system session terminate so that the next wslc command starts a new session with your updated settings. A session also shuts down on its own after it has been idle for session.idleTimeout seconds.
+# session.defaultBindingAddress and credentialStore are read each time you run a wslc command.
