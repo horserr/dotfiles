@@ -1,7 +1,19 @@
 # link: https://terminaltrove.com/
 linuxapps:
   essential:
-    - git # preinstalled git is often outdated
+    - canonical: git # preinstalled git is often outdated
+      name: git
+      reinstall: true
+    - canonical: openssh
+      name:
+        - ssh
+        - sshd # note here: including sshd
+        - scp
+        - sftp
+        - ssh-add
+        - ssh-agent
+        - ssh-keygen # git signing key needs ssh keygen
+        - ssh-keyscan
     - starship
     - tldr
     - fzf

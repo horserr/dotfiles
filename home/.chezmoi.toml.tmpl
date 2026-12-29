@@ -136,20 +136,20 @@
 {{- end -}}
 
 {{- /* token 始终写出，下游模板才能安全依赖 .token.deepseek */ -}}
-{{- $enable := false -}}
-{{- $deepseek := "" -}}
+{{- $tokenEnable := false -}}
+{{- $tokenDeepseek := "" -}}
 {{- with index . "token" -}}
-    {{- $enable = index . "enable" | default false -}}
-    {{- $deepseek = index . "deepseek" | default "" -}}
+    {{- $tokenEnable = index . "enable" | default false -}}
+    {{- $tokenDeepseek = index . "deepseek" | default "" -}}
 {{- end -}}
 
 {{- /* 优先读取环境变量 DEEPSEEK_TOKEN，缺失则回退到已保存的值，最终为空 */ -}}
-{{- $deepseek = env "DEEPSEEK_TOKEN" | trim | default $deepseek -}}
+{{- $tokenDeepseek = env "DEEPSEEK_TOKEN" | trim | default $tokenDeepseek -}}
 
 {{- if $interactive -}}
-    {{- $enable = promptBool "Should add DeepSeek API token" $enable -}}
-    {{- if $enable -}}
-        {{- $deepseek = promptStringOnce . "token.deepseek" "Please paste your deepseek token here" -}}
+    {{- $tokenEnable = promptBool "Should add DeepSeek API token" $tokenEnable -}}
+    {{- if $tokenEnable -}}
+        {{- $tokenDeepseek = promptStringOnce . "token.deepseek" "Please paste your deepseek token here" | trim -}}
     {{- end -}}
 {{- end -}}
 
@@ -166,7 +166,7 @@ encryption = "age" # age, gpg, transparent
 sourceDir = "~/.config/.dotfiles"
 
 # move chezmoi cache dir onto the same chezmoi folder, avoiding docker volume conflict
-{{ if .isEphemeral }}
+{{ if $isEphemeral }}
 cacheDir = "~/.config/chezmoi/cache"
 {{ end }}
 
@@ -244,10 +244,8 @@ useBuiltinGit = "auto"
 init.install = {{ $init.install }}
 init.extras = {{ $init.extras | toToml }}
 
-token.enable = {{ $enable }}
-{{ if $enable }}
-token.deepseek = {{ $deepseek | quote }}
-{{ end }}
+token.enable = {{ $tokenEnable }}
+token.deepseek = {{ $tokenDeepseek | quote }}
 
 [interpreters.ps1]
     command = """
@@ -317,7 +315,7 @@ token.deepseek = {{ $deepseek | quote }}
     {{ end }}
 
 [env]
-    DEEPSEEK_TOKEN = {{ $deepseek | quote }}
+    DEEPSEEK_TOKEN = {{ $tokenDeepseek | quote }}
 
 [git]
     autoAdd = false

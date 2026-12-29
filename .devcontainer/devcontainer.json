@@ -1,23 +1,29 @@
 {
   "name": "DOTFILES",
+
   // Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
-  // "image": "mcr.microsoft.com/devcontainers/base:resolute",
-  "dockerFile": "Containerfile",
+  "dockerFile": "Dockerfile",
   "build": {
-    "context": ".."
+    "context": "..",
+    "target": "project",
     // "network": "host",
+    "args": { "USER_UID": "1000" }
   },
+
+  "shutdownAction": "stopContainer",
 
   "runArgs": [
     // note: cannot use host network for wslc
     // use this domain for windows host: host.docker.internal
     // "--network=host"
   ],
+
   "containerEnv": {
-    "GITHUB_USERNAME": "horserr",
-    // pixi package cache (rattler); mounted as a volume below so it survives rebuilds
-    "PIXI_CACHE_DIR": "/home/vscode/.cache/rattler"
+    "TZ": "Asia/Shanghai",
+
+    "GITHUB_USERNAME": "horserr"
   },
+
   "remoteEnv": {
     "GH_TOKEN": "${localEnv:GH_TOKEN}",
     "GITHUB_ACCESS_TOKEN": "${localEnv:GH_TOKEN}",
@@ -25,30 +31,21 @@
     "DEEPSEEK_TOKEN": "${localEnv:DEEPSEEK_TOKEN}"
   },
 
-  // Uncomment to connect as root instead. More info: https://aka.ms/dev-containers-non-root.
-  "containerUser": "root",
-  "remoteUser": "vscode",
-
   // On Linux, remap the container user's UID/GID to the local user's so files created in the
   // bind-mounted workspace keep the host ownership (no-op on Windows). Requires remoteUser to be
   // a name (not root), the user to exist in /etc/passwd, and the local UID to be free in the image.
   "updateRemoteUserUID": true,
 
   // change workspace folder
-  "workspaceFolder": "/home/vscode/.config/.dotfiles",
-  "workspaceMount": "source=${localWorkspaceFolder},target=/home/vscode/.config/.dotfiles,type=bind,consistency=cached",
+  "workspaceFolder": "/home/ubuntu/.config/.dotfiles",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/home/ubuntu/.config/.dotfiles,type=bind,consistency=cached",
 
   "mounts": [
-    // apt Docker volume
-    // "source=apt-cache-archive,target=/var/cache/apt/archives,type=volume",
-    // "source=apt-cache-lists,target=/var/lib/apt/lists,type=volume",
-
-    // pixi package cache (rattler). The mount point is pre-created and chowned to vscode
-    // in the Containerfile so the named volume inherits the right ownership.
-    // NOTE: a named volume freezes the ownership it was created with, so after the UID changes
-    // (Linux host user differs) run: docker volume rm pixi-cache
-    "source=pixi-cache,target=/home/vscode/.cache/rattler,type=volume",
-    "source=claude-home,target=/home/vscode/.claude,type=volume"
+    {
+      "source": "home-${devcontainerId}",
+      "target": "/home/ubuntu",
+      "type": "volume"
+    }
   ],
   // Features to add to the dev container. More info: https://containers.dev/features.
   // "features": {},
@@ -61,11 +58,8 @@
     "vscode": {
       "settings": {
         "files.eol": "\n"
-        // "terminal.integrated.defaultProfile.linux": "fish",
-        // do not need this setting for host network
-        // "http.useLocalProxyConfiguration": false,
       },
-      "extensions": []
+      "extensions": ["timonwong.shellcheck", "mkhl.shfmt"]
     }
   },
 
