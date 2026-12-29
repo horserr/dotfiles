@@ -1,64 +1,129 @@
+{{- /* read by script linux init */ -}}
 version = 1
 
 {{- if .init.install -}}
-  {{- /* 1. 将 essential 和用户勾选的 extras 合并为组列表 */ -}}
+
+  {{- /* 1. Build PATH excluding Pixi global binaries */ -}}
+  {{- $pixiHome := env "PIXI_HOME" -}}
+  {{- if not $pixiHome -}}
+    {{- $pixiHome = joinPath .chezmoi.homeDir ".pixi" -}}
+  {{- end -}}
+  {{- $pixiBinDir := clean (joinPath $pixiHome "bin") -}}
+
+  {{- $searchPaths := list -}}
+  {{- range (splitList ":" (env "PATH")) -}}
+    {{- $path := . -}}
+    {{- if ne (clean $path) $pixiBinDir -}}
+      {{- $searchPaths = append $searchPaths $path -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- $filteredPath := join ":" $searchPaths -}}
+
+  {{- /* 2. Merge essential and selected extra groups */ -}}
   {{- $groups := list "essential" -}}
   {{- range .init.extras -}}
     {{- $groups = append $groups . -}}
   {{- end -}}
 
-  {{- /* 2. 遍历所有分类 */ -}}
+  {{- /* 3. Iterate selected categories */ -}}
   {{- range $category, $apps := .linuxapps -}}
     {{- if has $category $groups -}}
       {{- range $apps -}}
 
-        {{- /* 归一化条目：$pkgName = conda 包名（canonical 优先），$binaries = 需要暴露到 PATH 的可执行文件列表
-               pixi 的 exposed 语义是 `暴露名 = 环境内的可执行文件名`，例如 git-delta 包的 `delta`、fd-find 包的 `fd` */ -}}
+        {{- /* 4. Normalize application entry */ -}}
         {{- $item := . -}}
         {{- $pkgName := "" -}}
         {{- $binaries := list -}}
         {{- $fallback := "" -}}
+        {{- $reinstall := false -}}
+        {{- $check := "" -}}
 
         {{- if kindIs "map" $item -}}
-          {{- /* 对象形式：canonical = 真实包名（go-shfmt / fd-find），name|pkg = 可执行名（字符串或列表） */ -}}
+
+          {{- /* Read reinstall flag */ -}}
+          {{- if hasKey $item "reinstall" -}}
+            {{- $reinstall = eq (index $item "reinstall") true -}}
+          {{- end -}}
+
+          {{- /* Read custom check command */ -}}
+          {{- if hasKey $item "check" -}}
+            {{- $check = index $item "check" -}}
+          {{- end -}}
+
+          {{- /* Resolve package and executable names */ -}}
           {{- range $key := list "name" "pkg" "canonical" -}}
             {{- if hasKey $item $key -}}
               {{- $value := index $item $key -}}
-              {{- if kindIs "slice" $value -}}
-                {{- $binaries = $value -}}
-              {{- else if eq $key "canonical" -}}
+
+              {{- if eq $key "canonical" -}}
                 {{- $pkgName = $value -}}
+
+              {{- else if kindIs "slice" $value -}}
+                {{- $binaries = $value -}}
+
               {{- else if $value -}}
                 {{- $binaries = list $value -}}
                 {{- if not $fallback -}}
                   {{- $fallback = $value -}}
                 {{- end -}}
               {{- end -}}
+
             {{- end -}}
           {{- end -}}
+
+          {{- /* Fall back to executable name */ -}}
           {{- if not $pkgName -}}
             {{- $pkgName = $fallback -}}
           {{- end -}}
+
         {{- else -}}
-          {{- /* 纯字符串形式：例如 git, rsync */ -}}
+
+          {{- /* Plain string entry */ -}}
           {{- $pkgName = $item -}}
           {{- $binaries = list $item -}}
+
         {{- end -}}
 
-        {{- /* 兜底：没有包名时用第一个可执行文件名 */ -}}
+        {{- /* 5. Resolve missing package name */ -}}
         {{- if and (not $pkgName) $binaries -}}
           {{- $pkgName = index $binaries 0 -}}
         {{- end -}}
 
-        {{- if $pkgName }}
+        {{- /* 6. Detect whether the application is installed */ -}}
+        {{- $allFound := true -}}
+
+        {{- if $check -}}
+
+          {{- /* Custom check using PATH without Pixi binaries */ -}}
+          {{- $allFound = exec "env" (printf "PATH=%s" $filteredPath) "sh" "-c" $check -}}
+
+        {{- else if $binaries -}}
+
+          {{- /* All exposed executables must exist outside Pixi */ -}}
+          {{- range $cmd := $binaries -}}
+            {{- if not (findOneExecutable (list $cmd) $searchPaths) -}}
+              {{- $allFound = false -}}
+            {{- end -}}
+          {{- end -}}
+
+        {{- else if not (findOneExecutable (list $pkgName) $searchPaths) -}}
+          {{- $allFound = false -}}
+        {{- end -}}
+
+        {{- /* 7. Force installation or install if missing */ -}}
+        {{- $shouldInstall := or $reinstall (not $allFound) -}}
+
+        {{- if and $pkgName $shouldInstall }}
 
 [envs.{{ $pkgName }}]
 channels = ["conda-forge"]
 dependencies = { "{{ $pkgName }}" = "*" }
 exposed = { {{ range $i, $cmd := $binaries -}}{{ if $i }}, {{ end }}{{ if regexMatch "[^a-zA-Z0-9_-]" $cmd }}"{{ $cmd }}"{{ else }}{{ $cmd }}{{ end }} = "{{ $cmd }}"{{- end }} }
+
         {{- end -}}
 
-      {{ end }}
+      {{- end -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}
