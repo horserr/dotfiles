@@ -1,6 +1,6 @@
 {{ if not .isLinux }}
 tmux/
-systemd/
+supervisor/
 navi/ # navi for windows is inside scoop
 {{ end }}
 
@@ -19,5 +19,4 @@ wsl/
 {{ if not .needProxy }}
 mihomo/
 claude-code-proxy/
-systemd/user/mihomo.service
 {{ end }}
