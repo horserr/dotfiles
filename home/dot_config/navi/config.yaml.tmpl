@@ -1,0 +1,41 @@
+style:
+  tag:
+    color: cyan
+    width_percentage: 25
+    min_width: 20
+
+  comment:
+    color: yellow
+    width_percentage: 40
+    min_width: 35
+
+  snippet:
+    color: white
+
+finder:
+  command: fzf
+  overrides: "--border --height=80% --reverse --preview-window=hidden"
+
+shell:
+  {{ if .isWindows }}
+  command: "\"C:/Program Files/Git/bin/bash.exe\""
+  finder_command: "C:/Program Files/Git/bin/bash.exe"
+  forward_slash_path: true
+  {{ else }}
+  command: bash
+  finder_command: bash
+  {{ end }}
+
+cheats:
+  paths:
+    - ~/.local/share/navi/cheats
+    - ~/.config/.dotfiles/cheats
+
+# todo integrate with blesh
+
+# This option automatically filters which cheatsheets appear whenever you launch navi, acting as a permanent version of the --tag-rules CLI flag.
+search:
+  tags: git,!checkout # equivalent to the --tag-rules option
+
+client:
+  tealdeer: true # enables tealdeer support for navi --tldr

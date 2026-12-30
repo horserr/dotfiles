@@ -115,6 +115,29 @@ function ble/widget/dotfiles/undo {
   ble-edit/undo/undo "$arg" || ble/widget/.bell 'no more older undo history'
 }
 
+function ble/widget/dotfiles/navi-search {
+  # Save current line buffer and cursor position
+  local input="$_ble_edit_str"
+  local point="$_ble_edit_ind"
+
+  # Run navi using the current input up to the cursor as the initial query
+  local result
+  if [[ -z "${input:0:point}" ]]; then
+    result="$(navi --print </dev/tty)"
+  else
+    result="$(navi --print --query "${input:0:point}" </dev/tty)"
+  fi
+
+  # Replace the text before the cursor with the selected command
+  if [[ -n "$result" ]]; then
+    _ble_edit_str="${result}${input:point}"
+    _ble_edit_ind=${#result}
+  fi
+
+  # Redraw the ble.sh prompt cleanly after exiting fzf/navi
+  ble/textarea#invalidate
+}
+
 function blerc/vim-load-hook {
   # Show the vi mode indicator; these options are declared by keymap/vi.sh.
   bleopt prompt_vi_mode_indicator='\q{keymap:vi/mode-indicator}'
@@ -154,6 +177,8 @@ function blerc/vim-load-hook {
   ble-bind -m vi_nmap -f ', a' alias-expand-line
   ble-bind -m vi_nmap -f ', e' history-and-alias-expand-line
   ble-bind -m vi_nmap -f ', x' shell-expand-line
+
+	ble-bind -m vi_nmap -f ', s' dotfiles/navi-search
 
   # Insert-mode movement, editing, history, and completion.
   ble-bind -m vi_imap -f 'C-a' beginning-of-line
