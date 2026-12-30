@@ -6,4 +6,6 @@ tunnels:
   # - network: [tcp, udp]
   #   address: 127.0.0.1:7777
   #   target: target.com
+
+  # proxy (Optional). The exact name of a node in proxies or a group in proxy-groups (including DIRECT) to route the tunnel through. If omitted, traffic follows your regular rules matching against the target address.
   #   proxy: proxy

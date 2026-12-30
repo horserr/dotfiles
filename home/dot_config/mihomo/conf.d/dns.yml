@@ -6,6 +6,9 @@ dns:
   enhanced-mode: fake-ip # 推荐模式，速度快，与规则配合最好
   fake-ip-range: 198.18.0.1/16
 
+  # When dns.use-hosts: true is enabled in Mihomo, the core intercepts requests to the keys on the left (host config) and rewrites the destination to the array of IPs on the right (host config) before sending the packets into your proxy tunnel (rules / GEOIP,telegram,PROXY).
+  use-hosts: true
+
   # 配置不使用 fake-ip 的域名
   fake-ip-filter:
     - '*.lan'
