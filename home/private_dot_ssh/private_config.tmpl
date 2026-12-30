@@ -82,9 +82,6 @@ Match all
 
     # note: Native Windows OpenSSH (C:\Windows\System32\OpenSSH\ssh.exe) does not support ControlMaster, because Windows lacks the Unix domain socket file-descriptor passing required by OpenSSH multiplexing
     # solution: Point Docker to Git for Windows' ssh.exe. You can force Docker to use it by putting C:\Program Files\Git\usr\bin ahead of C:\Windows\System32\OpenSSH in your Windows PATH.
-    ControlMaster auto
-    ControlPath ~/.ssh/sockets/%r@%h-%p
-    ControlPersist 5m
 {{ end }}
 
     ###########################
@@ -148,6 +145,14 @@ Match tagged *debugpy*
 Match tagged *clip*
     # need install `xclip` or `xsel`
     #!! EnableOSC52 yes
+
+# apply ControlMaster only on non-Windows systems
+# - On Windows, %OS% is Windows_NT and test is not a cmd.exe command (or if test.exe is in PATH, $OS is non-empty), so it evaluates to False.
+# - On Linux / macOS, $OS is unset/empty, so test -z "" returns 0 (True).
+Match tagged *control-master* exec "test -z \"$OS\""
+    ControlMaster auto
+    ControlPath ~/.ssh/sockets/%r@%h-%p
+    ControlPersist 5m
 
 # note: recommend to use `export DOCKER_HOST=ssh://user@hostname` instead
 

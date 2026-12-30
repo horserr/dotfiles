@@ -1,19 +1,19 @@
 Host w*
-    Tag WORK
+    Tag WORK-control-master
     User lyz
     HostName user1-system-product-name.tail46c3d6.ts.net
 
     IdentityFile ~/.ssh/work
 
 Host sw*
-    Tag WORK
+    Tag WORK-control-master
     User lyz
     HostName user-super-server.tail2513de.ts.net
 
     IdentityFile ~/.ssh/work
 
 Host c*
-    Tag WORK-debugpy
+    Tag WORK-control-master-debugpy
     User ubuntu
     HostName localhost
     Port 2222
