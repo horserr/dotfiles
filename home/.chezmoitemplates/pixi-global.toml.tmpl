@@ -8,13 +8,13 @@ version = 1
   {{- if not $pixiHome -}}
     {{- $pixiHome = joinPath .chezmoi.homeDir ".pixi" -}}
   {{- end -}}
-  {{- $pixiBinDir := clean (joinPath $pixiHome "bin") -}}
 
+  {{- $pixiBinDir := clean (joinPath $pixiHome "bin") -}}
   {{- $searchPaths := list -}}
+
   {{- range (splitList ":" (env "PATH")) -}}
-    {{- $path := . -}}
-    {{- if ne (clean $path) $pixiBinDir -}}
-      {{- $searchPaths = append $searchPaths $path -}}
+    {{- if and . (ne (clean .) $pixiBinDir) -}}
+      {{- $searchPaths = append $searchPaths . -}}
     {{- end -}}
   {{- end -}}
 
@@ -41,12 +41,12 @@ version = 1
 
         {{- if kindIs "map" $item -}}
 
-          {{- /* Read reinstall flag */ -}}
+          {{- /* Read optional reinstall flag */ -}}
           {{- if hasKey $item "reinstall" -}}
             {{- $reinstall = eq (index $item "reinstall") true -}}
           {{- end -}}
 
-          {{- /* Read custom check command */ -}}
+          {{- /* Read optional check field */ -}}
           {{- if hasKey $item "check" -}}
             {{- $check = index $item "check" -}}
           {{- end -}}
@@ -85,35 +85,74 @@ version = 1
 
         {{- end -}}
 
-        {{- /* 5. Resolve missing package name */ -}}
+        {{- /* 5. Resolve missing package or executable names */ -}}
         {{- if and (not $pkgName) $binaries -}}
           {{- $pkgName = index $binaries 0 -}}
         {{- end -}}
 
-        {{- /* 6. Detect whether the application is installed */ -}}
+        {{- if and $pkgName (not $binaries) -}}
+          {{- $binaries = list $pkgName -}}
+        {{- end -}}
+
+        {{- /* 6. Detect whether installation is required */ -}}
+        {{- $shouldInstall := $reinstall -}}
+
+        {{- if and $pkgName (not $reinstall) -}}
+
         {{- $allFound := true -}}
+          {{- $checkBinaries := $binaries -}}
+          {{- $checkCommand := "" -}}
 
         {{- if $check -}}
 
-          {{- /* Custom check using PATH without Pixi binaries */ -}}
-          {{- $allFound = exec "env" (printf "PATH=%s" $filteredPath) "sh" "-c" $check -}}
+            {{- if kindIs "slice" $check -}}
 
-        {{- else if $binaries -}}
+              {{- /* Explicit list of executables */ -}}
+              {{- $checkBinaries = $check -}}
 
-          {{- /* All exposed executables must exist outside Pixi */ -}}
-          {{- range $cmd := $binaries -}}
-            {{- if not (findOneExecutable (list $cmd) $searchPaths) -}}
-              {{- $allFound = false -}}
+            {{- else if kindIs "string" $check -}}
+
+              {{- if regexMatch "[[:space:]]" $check -}}
+
+                {{- /* Shell command with arguments */ -}}
+                {{- $checkCommand = $check -}}
+
+              {{- else -}}
+
+                {{- /* Single executable */ -}}
+                {{- $checkBinaries = list $check -}}
+
+              {{- end -}}
+
+            {{- else -}}
+
+              {{- fail (printf "Invalid check field for package %s" $pkgName) -}}
+
             {{- end -}}
+
           {{- end -}}
 
-        {{- else if not (findOneExecutable (list $pkgName) $searchPaths) -}}
-          {{- $allFound = false -}}
+          {{- if $checkCommand -}}
+
+            {{- /* Execute custom check with filtered PATH */ -}}
+            {{- $allFound = exec "env" (printf "PATH=%s" $filteredPath) "sh" "-c" $checkCommand -}}
+
+          {{- else -}}
+
+            {{- /* All specified executables must exist outside Pixi */ -}}
+            {{- range $cmd := $checkBinaries -}}
+              {{- if not (findExecutable $cmd $searchPaths) -}}
+              {{- $allFound = false -}}
+              {{- end -}}
+            {{- end -}}
+
+          {{- end -}}
+
+          {{- $shouldInstall = not $allFound -}}
+
         {{- end -}}
 
-        {{- /* 7. Force installation or install if missing */ -}}
-        {{- $shouldInstall := or $reinstall (not $allFound) -}}
-
+        {{- /* 7. Generate Pixi environment if required */ -}}
         {{- if and $pkgName $shouldInstall }}
 
 [envs.{{ $pkgName }}]

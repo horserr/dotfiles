@@ -20,6 +20,8 @@ linuxapps:
         - ssh-agent
         - ssh-keygen # git signing key needs ssh keygen
         - ssh-keyscan
+      check:
+        [ssh, sshd, ssh-keygen]
     - starship
     - fzf
     - yazi
@@ -50,6 +52,7 @@ linuxapps:
         - vmstat
         - w
         - watch
+      check: ps
     - canonical: git-filter-repo
       name: git-filter-repo
       check: git filter-repo
