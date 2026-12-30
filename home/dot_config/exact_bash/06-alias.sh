@@ -117,6 +117,12 @@ if command -v "git" &>/dev/null; then
 	alias g='git'
 fi
 
+if command -v cc-proxy &>/dev/null; then
+	cc-proxy() {
+		(setproxy && command cc-proxy "$@")
+	}
+fi
+
 if command -v "docker" &>/dev/null; then
 	alias dockerp='docker run --rm -it --privileged -v /:/host'
 
