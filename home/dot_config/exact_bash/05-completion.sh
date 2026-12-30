@@ -54,3 +54,11 @@ fi
 # if [ "$TERM_PROGRAM" = "vscode" ] && command -v "code" &>/dev/null; then
 # 	. "$(code --locate-shell-integration-path bash)"
 # fi
+
+# pixi completions
+if [ -d "$HOME/.pixi/completions/bash" ]; then
+	for _pixi_completion in "$HOME"/.pixi/completions/bash/*; do
+		[ -e "$_pixi_completion" ] && source "$_pixi_completion"
+	done
+	unset _pixi_completion
+fi

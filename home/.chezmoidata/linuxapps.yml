@@ -5,6 +5,11 @@ linuxapps:
     - canonical: git # preinstalled git is often outdated
       name: git
       reinstall: true
+    # - tssh # no need to install on the remote
+    - tmux
+    - procs # alternative of ps
+    - canonical: bottom # alternative of top/htop/btop
+      name: btm
     - canonical: openssh
       name:
         - ssh
@@ -16,21 +21,38 @@ linuxapps:
         - ssh-keygen # git signing key needs ssh keygen
         - ssh-keyscan
     - starship
-    - canonical: tealdeer
-      name: tldr
-    - file
     - fzf
     - yazi
     - carapace
     - zoxide
-    # - tssh # no need to install on the remote
-    - git-filter-repo
-    - tmux
+    - file
     - canonical: nodejs
       name:
         - node
         - npm
         - npx
+    - canonical: procps-ng
+      name:
+        - free
+        - hugetop
+        - kill
+        - pgrep
+        - pidof
+        - pidwait
+        - pkill
+        - pmap
+        - ps
+        - pwdx
+        - slabtop
+        - tload
+        - top
+        - uptime
+        - vmstat
+        - w
+        - watch
+    - canonical: git-filter-repo
+      name: git-filter-repo
+      check: git filter-repo
     - canonical: docker-cli
       name: docker
     - canonical: docker-compose
@@ -71,9 +93,9 @@ linuxapps:
     - broot
     - lazydocker
     - eza # ls alternative
-    - canonical: bottom # alternative of top/htop/btop
-      name: btm
     - nvtop
+    - canonical: tealdeer
+      name: tldr
     - pnpm
     - fnm
     # explore docker layer
@@ -119,6 +141,16 @@ linuxapps:
         - trz
         - trzsz
         - tsz
+    - canonical: pueue # managing background tasks, alternative of nohup
+      name:
+        - pueue
+        - pueued
+    - canonical: supervisor # managing services, alternative of systemctl
+      name:
+        - echo_supervisord_conf
+        - pidproxy
+        - supervisord
+        - supervisorctl
   shell:
     - shellcheck
     - canonical: go-shfmt # original name is shfmt, additional prefix is for pixi installation
@@ -165,6 +197,7 @@ linuxapps:
         - stream
     - pandoc
     - vhs # terminal recorder
+
 
 # hacker:
 #   pipx install sherlock-project
