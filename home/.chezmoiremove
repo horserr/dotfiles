@@ -5,4 +5,5 @@
 .blerc
 .codex
 .config/fish/
+.config/btop
 .config/homebrew/

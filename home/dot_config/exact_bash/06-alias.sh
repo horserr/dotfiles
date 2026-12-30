@@ -139,8 +139,8 @@ if command -v "tssh" &>/dev/null; then
 	alias tsftp='sftp -S tssh'
 fi
 
-if command -v "btop" &>/dev/null; then
-	alias top='btop'
+if command -v "btm" &>/dev/null; then
+	alias top='btm'
 fi
 
 if [[ "$TERM_PROGRAM" == "vscode" ]]; then

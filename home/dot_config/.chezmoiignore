@@ -1,7 +1,6 @@
 {{ if not .isLinux }}
 tmux/
 systemd/
-btop/
 navi/ # navi for windows is inside scoop
 {{ end }}
 

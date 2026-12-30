@@ -71,7 +71,8 @@ linuxapps:
     - broot
     - lazydocker
     - eza # ls alternative
-    - btop
+    - canonical: bottom # alternative of top/htop/btop
+      name: btm
     - nvtop
     - pnpm
     - fnm
