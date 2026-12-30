@@ -5,6 +5,8 @@
   // therefore, no need for local proxy
   "http.useLocalProxyConfiguration": false,
 
+  "workbench.editorLargeFileConfirmation": 1024,
+
   // link: https://code.visualstudio.com/updates/v1_149#_keyboard-shortcuts-match-your-keyboard-layout-on-wayland
   "keyboard.waylandKeymap": true,
 
