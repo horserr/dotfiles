@@ -10,14 +10,17 @@
 
 {{- $isLinux := eq .chezmoi.os "linux" -}}
 {{- $isRoot := false -}}
+{{- $hasSudo := false -}}
 
 {{- if $isLinux -}}
-  {{- $uid := output "id" "-u" | trim | atoi -}}
-  {{- if eq $uid 0 -}}
+  {{- if eq (toString .chezmoi.uid) "0" -}}
     {{- $isRoot = true -}}
+    {{- $hasSudo = true -}}
+  {{- else if lookPath "sudo" -}}
+    {{- $check := output "sh" "-c" "(sudo -n true 2>/dev/null || id -Gn | grep -qE '\\b(sudo|wheel|admin)\\b') && echo yes || echo no" | trim -}}
+    {{- $hasSudo = eq $check "yes" -}}
   {{- end -}}
 {{- end -}}
-
 
 {{- $isWindows := eq .chezmoi.os "windows" -}}
 
@@ -213,6 +216,7 @@ useBuiltinGit = "auto"
 [data]
     isPersonal = {{ $isPersonal }}
     isRoot = {{ $isRoot }}
+    hasSudo = {{ $hasSudo }}
 
     isWSL = {{ $isWSL }}
     isLinux = {{ $isLinux }}
