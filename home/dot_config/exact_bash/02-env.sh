@@ -49,3 +49,8 @@ if command -v "bat" &>/dev/null; then
 elif command -v "batcat" &>/dev/null; then
 	export MANPAGER="batcat --language=man --style=plain --paging=never --strip-ansi=always"
 fi
+
+if command -v "navi" &>/dev/null; then
+	# hardcode navi config to override windows scoop environment variable
+	export NAVI_CONFIG="$HOME/.config/navi/config.yaml"
+fi
