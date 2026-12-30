@@ -75,7 +75,7 @@
   // useful for basic or global environment changing
   // only has system information, no user information
   // this command optionally changes apt mirror
-  "onCreateCommand": "${containerWorkspaceFolder}/.devcontainer/onCreate.sh",
+  "onCreateCommand": "bash ${containerWorkspaceFolder}/.devcontainer/onCreate.sh",
 
   // This command is the second of three that finalizes container setup when a dev container is created. It executes inside the container after onCreateCommand whenever new content is available in the source tree during the creation process.
   // It will execute at least once, but cloud services will also periodically execute the command to refresh cached or prebuilt containers. Like cloud services using onCreateCommand, it can only take advantage of repository and org scoped secrets or permissions.
@@ -88,13 +88,13 @@
   // has user information
   // usefule for customizations and clone private repo
   // initialize chezmoi and apply
-  "postCreateCommand": "${containerWorkspaceFolder}/.devcontainer/postCreate.sh",
+  "postCreateCommand": "bash ${containerWorkspaceFolder}/.devcontainer/postCreate.sh",
 
   // A command to run each time the container is successfully started.
   // useful for starting daemon
   // also re-asserts the owner of ~/.cache: named volumes freeze their first ownership and
   // updateRemoteUserUID remaps the user at start time, so the build-time chown can be stale
-  "postStartCommand": "${containerWorkspaceFolder}/.devcontainer/postStart.sh"
+  "postStartCommand": "bash ${containerWorkspaceFolder}/.devcontainer/postStart.sh"
 
   // A command to run each time a tool has successfully attached to the container.
   // useful for session specific settings or dev watcher, such as npm run dev
