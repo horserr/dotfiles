@@ -16,7 +16,9 @@ linuxapps:
         - ssh-keygen # git signing key needs ssh keygen
         - ssh-keyscan
     - starship
-    - tldr
+    - canonical: tealdeer
+      name: tldr
+    - file
     - fzf
     - yazi
     - carapace
