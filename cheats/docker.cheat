@@ -1,0 +1,28 @@
+% docker, containers
+
+# List running containers
+docker ps
+
+# List all containers
+docker ps -a
+
+# Start a container
+docker start <container>
+
+# Stop a container
+docker stop <container>
+
+# Restart a container
+docker restart <container>
+
+# Remove a container
+docker rm <container>
+
+# Follow container logs
+docker logs -f <container>
+
+# Open a shell inside a container
+docker exec -it <container> <shell>
+
+$ container: docker ps -a --format '{{.Names}}'
+$ shell: echo "bash sh" | tr ' ' '\n'

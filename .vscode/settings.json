@@ -15,7 +15,8 @@
     "jsonc.tmpl": "jsonc",
     "properties.tmpl": "properties",
     "ps1.tmpl": "powershell",
-    "toml.tmpl": "toml"
+    "toml.tmpl": "toml",
+    "cheat":"prototools"
   },
   // Files with the name `vite.config.ts` will have the `vite` icon.
   "catppuccin-icons.associations.files": {

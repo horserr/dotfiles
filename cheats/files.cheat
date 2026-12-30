@@ -1,0 +1,23 @@
+% files
+
+# Delete selected JSON files
+rm <files>
+
+$ files: find . -name '*.json' --- --multi --expand
+
+% fs, filesystem
+
+# Delete all broken symlinks
+find -L . -name . -o -type d -prune -o -type l -exec rm {} +
+
+# Delete all .DS_Store files
+find . -name ".DS_Store" -type f -delete
+
+# Delete empty directories
+find . -type d -empty -delete
+
+# Folder size
+du -sh
+
+# Edit fre entries
+e "${HOME}/Library/Application Support/fre/fre.json"

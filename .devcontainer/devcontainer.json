@@ -59,7 +59,11 @@
       "settings": {
         "files.eol": "\n"
       },
-      "extensions": ["timonwong.shellcheck", "mkhl.shfmt"]
+      "extensions": [
+        "timonwong.shellcheck",
+        "mkhl.shfmt",
+        "yanivmo.navi-cheatsheet-language"
+      ]
     }
   },
 

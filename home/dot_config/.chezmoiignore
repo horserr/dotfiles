@@ -1,9 +1,8 @@
 {{ if not .isLinux }}
-yazi/
-dust/
 tmux/
-btop/
 systemd/
+btop/
+navi/ # navi for windows is inside scoop
 {{ end }}
 
 {{ if not .isWindows }}
@@ -20,5 +19,6 @@ wsl/
 
 {{ if not .needProxy }}
 mihomo/
+claude-code-proxy/
 systemd/user/mihomo.service
 {{ end }}
