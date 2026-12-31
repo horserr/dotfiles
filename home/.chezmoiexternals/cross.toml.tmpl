@@ -36,8 +36,6 @@
        claude-darwin-x64.tar.gz / claude-darwin-arm64.tar.gz
      archive layout: claude(.exe) at archive root, so use `archive-file`
    ------------------------------------------------------------------ */}}
-{{- if .token.enable }}
-
 {{- $extension := ternary "zip" "tar.gz" .isWindows -}}
 {{- $os := ternary "win32" .chezmoi.os .isWindows -}}
 {{- $arch := ternary "arm64" "x64" (eq .chezmoi.arch "arm64") -}}
@@ -50,9 +48,7 @@
   url = {{ gitHubLatestReleaseAssetURL "anthropics/claude-code" (printf "claude-%s-%s%s.%s" $os $arch $libc $extension) | quote }}
   path = {{ printf "claude%s" $suffix | quote }}
 
-{{ end -}}
-
-{{ if not .docker.isHostNet }}
+{{ if and .needProxy (not .docker.isHostNet) }}
 {{/* ------------------------------------------------------------------
      claude-code-proxy — https://github.com/raine/claude-code-proxy
        claude-code-proxy-windows-amd64.zip / claude-code-proxy-windows-arm64.zip

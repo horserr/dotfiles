@@ -1,1 +1,4 @@
 note.md
+{{if not .isEphemeral}}
+conf.d/ssh.ini
+{{ end }}

@@ -20,8 +20,17 @@ linuxapps:
         - ssh-agent
         - ssh-keygen # git signing key needs ssh keygen
         - ssh-keyscan
-      check:
-        [ssh, sshd, ssh-keygen]
+      check: [ssh, sshd, ssh-keygen]
+    - canonical: socat # utility for socket, for socket activationgt
+      name:
+        - filan
+        - procan
+        - socat
+        - socat-broker
+        - socat-chain
+        - socat-mux
+        - socat1
+      check: socat
     - starship
     - fzf
     - yazi

@@ -32,6 +32,10 @@ alias vpath='printf "%s\n" ${PATH//:/ } | v'
 alias valias='alias | v'
 alias vbind='bind -p | v'
 
+# tail with follow
+# e.g. tailf <file> | grep "ERROR"
+alias tailf='tail -f'
+
 # Add an "alert" alias for long running commands. Use like so:
 #   sleep 10; alert
 alias alert='notify-send --urgency=low -i "$([ $? = 0 ] && echo terminal || echo error)" "$(history|tail -n1|sed -e '\''s/^\s*[0-9]\+\s*//;s/[;&|]\s*alert$//'\'')"'
@@ -110,6 +114,7 @@ if command -v "curl" &>/dev/null; then
 	alias connection='curl -I google.com'
 	alias cipinfo='curl ipinfo.io'
 	alias cifconfig='curl -4 ifconfig.me'
+	alias curlx='curl -x http://127.0.0.1:9999'
 fi
 
 # --- tools ------------------------------------------------------------------
@@ -141,6 +146,17 @@ fi
 
 if command -v "btm" &>/dev/null; then
 	alias top='btm'
+fi
+
+if command -v "supervisorctl" &>/dev/null; then
+	alias svc='supervisorctl -c ~/.config/supervisor/supervisord.conf'
+fi
+
+if command -v "supervisord" &>/dev/null; then
+	svcd() {
+		mkdir -p "$HOME/.local/state/supervisor" || return
+		supervisord -c "$HOME/.config/supervisor/supervisord.conf" "$@"
+	}
 fi
 
 if [[ "$TERM_PROGRAM" == "vscode" ]]; then

@@ -1,0 +1,19 @@
+{{- $program := "pueued" -}}
+[program:{{$program}}]
+command={{lookPath $program}}
+priority=300
+
+autostart=true
+autorestart=unexpected
+startsecs=3
+startretries=5
+
+stopsignal=TERM
+stopwaitsecs=30
+stopasgroup=false
+killasgroup=false
+
+redirect_stderr=true
+stdout_logfile=%(ENV_HOME)s/.local/state/supervisor/{{$program}}.log
+stdout_logfile_maxbytes=5MB
+stdout_logfile_backups=2

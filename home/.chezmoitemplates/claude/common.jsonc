@@ -137,6 +137,7 @@
     // skip --dangerously-skip-permissions cannot be used with root/sudo privileges for security reasons
     "IS_SANDBOX": {{ ternary "1" "0" .isEphemeral | quote }},
 
+    "PONYTAIL_DEFAULT_MODE": "lite",
     "NTFY_APPROVALS_APPROVE": "0",
   },
   "enabledPlugins": {
