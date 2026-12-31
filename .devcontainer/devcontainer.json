@@ -16,6 +16,7 @@
     // note: cannot use host network for wslc
     // use this domain for windows host: host.docker.internal
     // "--network=host"
+    "--gpus=all"
   ],
 
   "containerEnv": {
@@ -50,8 +51,9 @@
   // Features to add to the dev container. More info: https://containers.dev/features.
   // "features": {},
 
-  // Use 'forwardPorts' to make a list of ports inside the container available locally.
-  // "forwardPorts": [],
+  // forward 2222 to localhost to test, while vscode is open
+  // use runArgs `-p 2222:2222` for persistent testing
+  "forwardPorts": [2222],
 
   // Configure tool-specific properties.
   "customizations": {
@@ -62,7 +64,8 @@
       "extensions": [
         "timonwong.shellcheck",
         "mkhl.shfmt",
-        "yanivmo.navi-cheatsheet-language"
+        "yanivmo.navi-cheatsheet-language",
+        "ms-vscode-remote.remote-ssh-edit"
       ]
     }
   },

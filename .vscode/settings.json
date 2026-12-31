@@ -79,6 +79,7 @@
     "*.properties.tmpl": "properties",
     "*.ps1.tmpl": "powershell",
     "*.toml.tmpl": "toml",
+    "*.ini.tmpl": "ini",
     "*.conf.tmpl": "ini",
     "**/git/*config*": "ini",
     "**/private_dot_ssh/**/*config*": "ssh_config",

@@ -1,18 +1,21 @@
-Host w*
+# default name `work` for better tssh display
+Host work w*
     Tag WORK-control-master
     User lyz
     HostName user1-system-product-name.tail46c3d6.ts.net
 
     IdentityFile ~/.ssh/work
 
-Host sw*
+# default name `swork` for better tssh display
+Host swork sw*
     Tag WORK-control-master
     User lyz
     HostName user-super-server.tail2513de.ts.net
 
     IdentityFile ~/.ssh/work
 
-Host c*
+# default name `container` for better tssh display
+Host container c*
     Tag WORK-control-master-debugpy
     User ubuntu
     HostName localhost
@@ -25,4 +28,3 @@ Host c*
 
     # don't display know host warning every time the container was rebuilt
     StrictHostKeyChecking no
-    # UserKnownHostsFile /dev/null

@@ -1,0 +1,59 @@
+# sshd config: https://man7.org/linux/man-pages/man5/sshd_config.5.html
+
+# generate host key if doesn't exist
+# ssh-keygen -t ed25519 \
+#     -f ~/.config/sshd/ssh_host_ed25519_key \
+#     -N ''
+
+# test with sshd -t -f ~/.config/sshd/sshd_config
+
+# mkdir -p ~/.local/state/sshd
+
+Port 2222
+ListenAddress 0.0.0.0
+
+HostKey {{ .chezmoi.homeDir }}/.config/sshd/ssh_host_ed25519_key
+PidFile {{ .chezmoi.homeDir }}/.local/state/sshd/sshd.pid
+
+AllowUsers {{ .chezmoi.username }}
+PermitRootLogin no
+
+PubkeyAuthentication yes
+# Key-Based Authentication Only. Non-root users cannot read /etc/shadow to verify system passwords, so you must disable password authentication and rely on ~/.ssh/authorized_keys.
+AuthorizedKeysFile .ssh/authorized_keys
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+AuthenticationMethods publickey
+
+{{- if contains "libpam" (output "sh" "-c" "ldd $(command -v sshd) 2>/dev/null || true") }}
+# UsePAM no disables the Pluggable Authentication Modules (PAM) framework (preventing sshd from requiring root privileges for system-level password checks and session setup)
+UsePAM no
+{{- end }}
+
+# StrictModes yes forces sshd to verify that your home directory and ~/.ssh files have strict, non-writable permissions before accepting a login
+StrictModes yes
+
+
+# When to Leave X11Forwarding no (Most Likely for Full Fluxbox)
+# • Using VNC / RDP / Xvfb: If Fluxbox is running inside a virtual display (like DISPLAY=:1 via Xvfb or TigerVNC) and you view the whole desktop remotely, SSH is only used for terminal access. X11 forwarding adds unnecessary attack surface and won't help your VNC/RDP session.
+# • Using Xpra: Xpra handles its own seamless window and desktop forwarding over SSH without needing OpenSSH's built-in X11Forwarding.
+
+# When to Turn X11Forwarding yes
+# • Running individual GUI apps over SSH: If you don't have a remote desktop viewer running and simply want to type firefox & or pcmanfm & in your SSH terminal (using ssh -X or ssh -Y) to have that window pop up on your local computer's screen.
+# • Note on running Fluxbox itself over ssh -X: You generally cannot run a full Fluxbox window manager over ssh -X if your local machine already runs a window manager (like Windows, macOS, or a local Linux desktop), because X11 only allows one window manager to control a screen at a time—unless you point it to a nested X server like Xephyr.
+
+
+# What You Need If You Enable It
+# If you decide to set X11Forwarding yes in your custom sshd_config:
+# 1. Install xauth on the server (OpenSSH requires the xauth binary to create and manage X11 magic cookies; without it, forwarding silently fails).
+# 2. Add X11UseLocalhost yes in sshd_config (usually the default, keeps the forwarded display bound to loopback for security).
+# 3. Have a local X server running on the client machine you are connecting from (e.g., Xorg/Xwayland on Linux, VcXsrv/WSLg on Windows, or XQuartz on macOS).
+X11Forwarding no
+AllowTcpForwarding yes
+
+Subsystem sftp internal-sftp
+
+ClientAliveInterval 60
+ClientAliveCountMax 3
+
+LogLevel INFO

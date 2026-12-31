@@ -1,0 +1,24 @@
+{{- $program := "sshd" -}}
+[program:{{$program}}]
+command={{lookPath $program}} -D -e -f %(ENV_HOME)s/.config/sshd/sshd_config
+
+; Start early and stop late
+priority=50
+
+; Process lifecycle
+autostart={{.isDocker}}
+autorestart=true
+startsecs=1
+startretries=2
+
+; Shutdown behavior
+stopsignal=TERM
+stopwaitsecs=10
+stopasgroup=false
+killasgroup=false
+
+; Logging
+redirect_stderr=true
+stdout_logfile=%(ENV_HOME)s/.local/state/supervisor/{{$program}}.log
+stdout_logfile_maxbytes=5MB
+stdout_logfile_backups=2

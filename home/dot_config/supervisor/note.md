@@ -1,5 +1,8 @@
 [document](https://supervisord.org/)
 
+no need:
+- tsshd: will be launched by tssh itself, not a long running service
+
 Other services worth managing with Supervisor
 
 Service	Suitable?

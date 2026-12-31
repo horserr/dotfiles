@@ -2,6 +2,7 @@
 tmux/
 supervisor/
 navi/ # navi for windows is inside scoop
+sshd/
 {{ end }}
 
 {{ if not .isWindows }}
