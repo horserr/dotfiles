@@ -132,7 +132,7 @@
         {{- $_ := set $init "extras" (concat $init.extras (list "fonts" "extra")) -}}
         {{- $default_list = append $default_list "extra" -}}
     {{- else if $isLinux -}}
-        {{- $_ := set $init "extras" (concat $init.extras (list "extra" "python" "server" "network" "build" "shell" "media")) -}}
+        {{- $_ := set $init "extras" (concat $init.extras (list "extra" "python" "server" "shell" "display" "network" "build" "media")) -}}
         {{- $default_list = concat $default_list (list "extra" "python" "server") -}}
     {{- end -}}
     {{- $_ := set $init "extras" (promptMultichoice "Select extra packages to install" $init.extras $default_list) -}}

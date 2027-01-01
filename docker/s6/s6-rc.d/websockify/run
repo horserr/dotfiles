@@ -1,0 +1,11 @@
+#!/command/with-contenv bash
+set -euo pipefail
+
+export HOME="/home/$DESKTOP_USER"
+unset VNC_PASSWORD
+cd "$HOME"
+
+exec websockify \
+    --web=/usr/share/novnc \
+    0.0.0.0:6080 \
+    127.0.0.1:5901

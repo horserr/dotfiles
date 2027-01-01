@@ -37,6 +37,7 @@ linuxapps:
     - carapace
     - zoxide
     - file
+    - tar
     - canonical: nodejs
       name:
         - node
@@ -144,6 +145,18 @@ linuxapps:
         - hf
         - huggingface-cli
         - tiny-agents
+      check: hf
+  display:
+    - novnc
+    - websockify
+    - xauth
+    - canonical: xclip
+      name:
+        - xclip
+        - xclip-copyfile
+        - xclip-cutfile
+        - xclip-pastefile
+      check: xclip
   server:
     # note: cannot install openssh server
     - tsshd

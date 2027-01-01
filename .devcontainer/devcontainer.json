@@ -1,9 +1,8 @@
 {
   "name": "DOTFILES",
 
-  // Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
-  "dockerFile": "Dockerfile",
   "build": {
+    "dockerfile": "../docker/Dockerfile",
     "context": "..",
     "target": "project",
     // "network": "host",
@@ -11,6 +10,7 @@
   },
 
   "shutdownAction": "stopContainer",
+  "overrideCommand": false,
 
   "runArgs": [
     // note: cannot use host network for wslc
@@ -19,10 +19,13 @@
     "--gpus=all"
   ],
 
+  // - VNC_PASSWORD unset → TigerVNC uses SecurityTypes None.
+  // - VNC_PASSWORD set → VNC password authentication is enabled.
   "containerEnv": {
     "TZ": "Asia/Shanghai",
 
     "GITHUB_USERNAME": "horserr"
+    // "VNC_PASSWORD": "dotfiles"
   },
 
   "remoteEnv": {
@@ -51,9 +54,18 @@
   // Features to add to the dev container. More info: https://containers.dev/features.
   // "features": {},
 
-  // forward 2222 to localhost to test, while vscode is open
   // use runArgs `-p 2222:2222` for persistent testing
-  "forwardPorts": [2222],
+  "forwardPorts": [2222, 6080],
+  "portsAttributes": {
+    "2222": {
+      "label": "sshd",
+      "onAutoForward": "silent"
+    },
+    "6080": {
+      "label": "noVNC",
+      "onAutoForward": "openPreview"
+    }
+  },
 
   // Configure tool-specific properties.
   "customizations": {

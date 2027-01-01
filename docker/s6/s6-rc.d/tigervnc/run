@@ -1,0 +1,29 @@
+#!/command/with-contenv bash
+set -euo pipefail
+
+export HOME="/home/$DESKTOP_USER"
+unset VNC_PASSWORD
+cd "$HOME"
+
+VNC_ARGS=(
+	"$DISPLAY"
+	-fg
+	-localhost yes
+	-geometry "$VNC_GEOMETRY"
+	-depth "$VNC_DEPTH"
+	-AcceptSetDesktopSize=1
+	-AcceptKeyEvents=1
+	-AcceptPointerEvents=1
+	-xstartup "$HOME/.config/tigervnc/xstartup"
+)
+
+if [[ -s "$HOME/.config/tigervnc/passwd" ]]; then
+	VNC_ARGS+=(
+		-SecurityTypes VncAuth
+		-PasswordFile "$HOME/.config/tigervnc/passwd"
+	)
+else
+	VNC_ARGS+=(-SecurityTypes None)
+fi
+
+exec tigervncserver "${VNC_ARGS[@]}"

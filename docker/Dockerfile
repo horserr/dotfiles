@@ -18,6 +18,7 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
   sudo \
   tmux \
   procps \
+  xz-utils \
   openssh-client \
   ca-certificates \
   build-essential && \
@@ -56,6 +57,64 @@ ENV UV_PYTHON_DOWNLOADS=automatic
 # Tells uv pip commands to install directly into the global system Python without needing the --system flag or a virtual environment.
 ENV UV_SYSTEM_PYTHON=0
 
-FROM base as project
+FROM base AS display
+
+USER root
+
+ARG TARGETARCH
+ARG S6_OVERLAY_VERSION=3.2.3.2
+
+RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
+  --mount=type=cache,target=/var/lib/apt/lists,sharing=locked \
+  apt-get update && \
+  apt-get install -y --no-install-recommends \
+  tigervnc-standalone-server \
+  tigervnc-tools \
+  openbox \
+  novnc \
+  websockify \
+  xauth \
+  x11-utils \
+  x11-xserver-utils \
+  xfonts-base \
+  xterm \
+  fonts-dejavu-core
+
+# Install s6-overlay.
+RUN set -eux; \
+  case "$TARGETARCH" in \
+  amd64) S6_ARCH=x86_64 ;; \
+  arm64) S6_ARCH=aarch64 ;; \
+  *) echo "Unsupported architecture: $TARGETARCH"; exit 1 ;; \
+  esac; \
+  url="https://github.com/just-containers/s6-overlay/releases/download/v${S6_OVERLAY_VERSION}"; \
+  cd /tmp; \
+  for archive in s6-overlay-noarch.tar.xz s6-overlay-${S6_ARCH}.tar.xz; do \
+  curl -fsSLO "$url/$archive"; \
+  curl -fsSLO "$url/$archive.sha256"; \
+  sha256sum -c "$archive.sha256"; \
+  tar -C / -Jxpf "$archive"; \
+  rm "$archive" "$archive.sha256"; \
+  done
+
+RUN install -d -m 1777 /tmp/.X11-unix
+
+# note: need build from dotfiles root
+COPY --chmod=755 docker/s6/s6-rc.d/ /etc/s6-overlay/s6-rc.d/
+COPY --chmod=755 docker/s6/user-bundles.d/ /etc/s6-overlay/user-bundles.d/
+COPY --chmod=755 docker/s6/vnc-init-service.sh /usr/local/bin/vnc-init-service.sh
+COPY --chmod=755 docker/vnc-init.sh /usr/local/bin/vnc-init.sh
+
+ENV DESKTOP_USER=${USERNAME} \
+  S6_BEHAVIOUR_IF_STAGE2_FAILS=2 \
+  DISPLAY=:1 \
+  VNC_GEOMETRY=1280x800 \
+  VNC_DEPTH=24
+
+EXPOSE 6080
+
+ENTRYPOINT ["/init"]
+
+FROM display AS project
 
 USER ${USERNAME}
