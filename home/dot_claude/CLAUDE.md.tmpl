@@ -6,6 +6,10 @@ current system is Windows, execute commands using powershell
 current system is Linux, use bash to execute commands
 {{ end }}
 
+{{ if .isDocker }}
+you are inside docker container
+{{ end }}
+
 # Principle1: Local Codebase First (for Avoiding Duplicate Code)
 
 - Before implementing any new feature, utility, or fix, search the existing codebase first (Grep, Glob, or Explore subagent) to find reusable functions, patterns, or modules.
