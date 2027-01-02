@@ -97,6 +97,24 @@
         "clear": false
       }
     },
+    // git add current level files
+    {
+      "label": "git: Add Current Level Files",
+      "type": "shell",
+      "command": "git",
+      "args": ["al"],
+      "options": { "cwd": "${fileDirname}" },
+      "detail": "Stage files in the active file's folder, excluding subfolders",
+      "icon": { "id": "git-commit" },
+      "presentation": {
+        "echo": true,
+        "reveal": "silent",
+        "focus": false,
+        "panel": "shared",
+        "showReuseMessage": true,
+        "clear": false
+      }
+    },
     // git add all deleted files
     {
       "label": "git: Add Deleted Files",

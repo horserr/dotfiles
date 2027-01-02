@@ -129,7 +129,10 @@
 	# update those files that already staged
 	as = "!git diff --name-only --cached | git add --pathspec-from-file=-"
   au = add --intent-to-add .
+	# add current folder and its subfolders
 	aa = add .
+	# stage only direct children; no-op when only subfolders contain files
+	al = add -- . :(exclude,glob)*/**
 	aaa = add --all
 
 	c = commit
@@ -263,6 +266,10 @@
 	# • It verifies that the remote branch's tip commit (Commit B) actually existed in your local branch's history at some point (meaning you genuinely pulled, merged, or rebased their changes before rewriting history).
 	# • If the commit was only fetched in the background and never integrated, the push is rejected, saving your teammate's work.
 	pf = push --force-with-lease --force-if-includes
+	# push all local branches
+	pall = push --all
+	# push all tags
+	pallt = push --tags
 
 	# remote
 	r = remote

@@ -268,9 +268,17 @@
             "command": "workbench.action.tasks.runTask",
             "args": "git: Add Current Folder"
           },
-          // , add filtered files
+          // , add current level files
           {
             "key": ",",
+            "name": "add current level files",
+            "icon": "diff-modified",
+            "command": "workbench.action.tasks.runTask",
+            "args": "git: Add Current Level Files"
+          },
+          // g add glob files
+          {
+            "key": "g",
             "name": "stage all glob files",
             "icon": "filter",
             "type": "command",
